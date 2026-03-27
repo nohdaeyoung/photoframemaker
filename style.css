@@ -127,6 +127,7 @@ body::after {
     font-weight: 500;
     position: relative;
     transition: color 0.2s;
+    padding-block: 0.75rem;
 }
 
 .top-nav-link::after {
