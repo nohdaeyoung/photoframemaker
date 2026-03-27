@@ -1186,8 +1186,8 @@ body::after {
 
 .upload-remove-btn {
     flex-shrink: 0;
-    width: 26px;
-    height: 26px;
+    width: 32px;
+    height: 32px;
     padding: 0;
     border: 1px solid var(--border-light);
     border-radius: 50%;
@@ -1331,12 +1331,12 @@ body::after {
 }
 
 .input-small input {
-    padding: 0.4rem 0.5rem;
+    padding: 0.52rem 0.5rem;
     font-size: 0.82rem;
 }
 
 .input-small .suffix {
-    padding: 0.4rem 0.5rem;
+    padding: 0.52rem 0.5rem;
     font-size: 0.75rem;
 }
 
