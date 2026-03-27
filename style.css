@@ -1414,12 +1414,12 @@ body::after {
 }
 
 .color-swatch {
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
     border: 2px solid transparent;
     border-radius: 50%;
     cursor: pointer;
-    padding: 2px;
+    padding: 3px;
     background: var(--surface-3);
     transition: all 0.2s;
     display: flex;
