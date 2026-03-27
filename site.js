@@ -16,7 +16,7 @@
             var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
             var blogHref = isLocal ? 'https://f.324.ing/blog/' : '/blog/';
             var links = [
-                { href: '/featured/', label: 'Featured' },
+                { href: '/featured.html', label: 'Featured' },
                 { href: '/tools.html', label: 'Tools' },
                 { href: blogHref, label: 'Blog' },
                 { href: '/devnote.html', label: 'DevNote' },

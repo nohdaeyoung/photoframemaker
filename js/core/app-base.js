@@ -302,7 +302,8 @@ export class AppBase {
         this.previewRemoveBtn.addEventListener('click', e => { e.stopPropagation(); this.removeImage(); });
 
         this.uploadZone.addEventListener('click', e => {
-            if (e.target.closest('.upload-remove-btn')) return;
+            e.stopPropagation();
+            if (e.target.closest('#upload-remove-btn')) { this.removeImage(); return; }
             this.fileInput.click();
         });
         this.fileInput.addEventListener('change', e => {
@@ -442,7 +443,16 @@ export class AppBase {
             }
         }, { passive: false });
         this.canvas.addEventListener('touchmove', e => {
-            if (e.touches.length === 1 && this.hasImage) { e.preventDefault(); this.touchMoved = true; this.onDragMove(e.touches[0]); }
+            if (e.touches.length === 1 && this.hasImage) {
+                const dx = Math.abs(e.touches[0].clientX - this.touchStartX);
+                const dy = Math.abs(e.touches[0].clientY - this.touchStartY);
+                // 수직 스크롤 의도(dy > dx)이면 페이지 스크롤 허용, 수평 드래그 시에만 차단
+                if (dx > dy || this.touchMoved) {
+                    e.preventDefault();
+                    this.touchMoved = true;
+                    this.onDragMove(e.touches[0]);
+                }
+            }
         }, { passive: false });
         document.addEventListener('touchend', e => {
             if (this.isDragging && (this.hasMultipleImages || (this.appMode === 'split' && this.splitCount > 1))) {
@@ -529,6 +539,14 @@ export class AppBase {
         this.thumbnailAddBtn.addEventListener('click', () => this.fileInput.click());
 
         window.addEventListener('resize', () => this.updatePreviewContainerSize());
+
+        // 키보드 단축키: 좌우 화살표로 이미지 탐색, Escape로 모바일 패널 닫기
+        document.addEventListener('keydown', e => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
+            if (e.key === 'ArrowLeft') { e.preventDefault(); this.navigatePrev(); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); this.navigateNext(); }
+            else if (e.key === 'Escape') { this.closeTabPanel(); }
+        });
 
         // App mode toggle — transition 없이 초기 위치 설정 (첫 번째 버튼에서 애니메이션 방지)
         this.modeSlider = document.createElement('div');
@@ -923,7 +941,10 @@ export class AppBase {
     loadImages(files) {
         if (this.isDownloading) return;
         const imageFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
-        if (imageFiles.length === 0) return;
+        if (imageFiles.length === 0) {
+            if (files.length > 0) this.showToast('이미지 파일만 업로드할 수 있습니다. (JPG, PNG, WEBP 등)');
+            return;
+        }
         const available = 10 - this.images.length;
         if (available <= 0) { this.showToast('최대 10장까지 가능합니다.'); return; }
         if (imageFiles.length > available) this.showToast(`최대 10장까지 가능합니다. ${available}장만 추가됩니다.`);
@@ -931,6 +952,7 @@ export class AppBase {
         const firstNewIndex = this.images.length;
         const slots = filesToLoad.map(() => { this.images.push(null); return this.images.length - 1; });
         this.currentIndex = firstNewIndex;
+        this.previewContainer.classList.add('is-loading');
         let loadedCount = 0;
         filesToLoad.forEach((file, i) => {
             const slotIndex = slots[i];
@@ -939,6 +961,7 @@ export class AppBase {
             const onDone = () => {
                 loadedCount++;
                 if (loadedCount === filesToLoad.length) {
+                    this.previewContainer.classList.remove('is-loading');
                     this.images = this.images.filter(item => item !== null);
                     if (this.currentIndex >= this.images.length) this.currentIndex = Math.max(0, this.images.length - 1);
                     this.onImagesChanged();
@@ -961,7 +984,13 @@ export class AppBase {
             item.exifData = readExifFromBuffer(arrayBuffer);
             if (this.currentImage === item) {
                 this.displayExif(item.exifData);
-                if (this.appMode === 'exif') { if (this.syncExifUI) this.syncExifUI(); this.render(); }
+                if (this.appMode === 'exif') {
+                    if (this.syncExifUI) this.syncExifUI();
+                    this.render();
+                    if (!item.exifData || Object.keys(item.exifData).length === 0) {
+                        this.showToast('이 사진에는 EXIF 정보가 없습니다. 프레임에 기본 텍스트가 표시됩니다.');
+                    }
+                }
             }
         } catch (e) { /* ignore */ }
     }
@@ -994,7 +1023,11 @@ export class AppBase {
                 });
             sessionStorage.setItem('pfm_images', JSON.stringify(serialized));
             sessionStorage.setItem('pfm_index',  String(this.currentIndex));
-        } catch (e) { /* 저장 실패 시 무시 (용량 초과 등) */ }
+        } catch (e) {
+            if (e.name === 'QuotaExceededError' || e.code === 22) {
+                this.showToast('이미지가 너무 커서 임시 저장에 실패했습니다. 다른 탭 이동 시 이미지가 유지되지 않을 수 있습니다.');
+            }
+        }
     }
 
     /** sessionStorage['pfm_images']에서 이미지를 복원 */
@@ -1215,7 +1248,7 @@ export class AppBase {
 
     saveFavorite() {
         const favorites = this.getFavorites();
-        if (favorites.length >= 5) return;
+        if (favorites.length >= 5) { this.showToast('즐겨찾기는 최대 5개까지 저장할 수 있습니다. 기존 항목을 삭제 후 추가하세요.'); return; }
         const preset = this.getCurrentPreset(); preset.name = '';
         favorites.push(preset);
         try { localStorage.setItem('pfm-favorites', JSON.stringify(favorites)); } catch (e) { /* ignore */ }
@@ -1309,7 +1342,7 @@ export class AppBase {
         const sizeStr = cur.fileSize < 1024 * 1024 ? (cur.fileSize / 1024).toFixed(1) + ' KB' : (cur.fileSize / (1024 * 1024)).toFixed(1) + ' MB';
         const countLabel = this.hasMultipleImages ? ` (${this.currentIndex + 1}/${this.imageCount})` : '';
         this.uploadContent.innerHTML = `<img class="upload-thumb" src="${cur.imageUrl}" alt="미리보기"><div class="upload-info"><div class="upload-filename">${escapeHtml(cur.fileName)}${countLabel}</div><div class="upload-filesize">${cur.image.naturalWidth} × ${cur.image.naturalHeight} px · ${sizeStr}</div><div class="upload-hint" style="display:block; margin-top:2px;">클릭하여 추가</div></div><span id="upload-remove-btn" title="사진 삭제" style="flex-shrink:0; width:28px; height:28px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(0,0,0,0.1); color:#6b7280; font-size:18px; cursor:pointer; line-height:1;">&times;</span>`;
-        document.getElementById('upload-remove-btn')?.addEventListener('click', e => { e.stopPropagation(); this.removeImage(); });
+        // X 버튼 클릭은 uploadZone 이벤트 위임으로 처리 (setupEventListeners 참고)
     }
 
     // =========================================================
@@ -1322,7 +1355,7 @@ export class AppBase {
         else if (this.hasMultipleImages) { label = `ZIP 다운로드 (${this.imageCount}장)`; mobileText = 'ZIP'; }
         else if (this.appMode === 'exif') { label = 'EXIF 프레임 다운로드'; mobileText = '저장'; }
         else if (this.appMode === 'convert') { const fmt = this.outputFormat.toUpperCase().replace('JPEG', 'JPG'); label = this.outputFormat === 'png' ? `${fmt} 다운로드 (무손실)` : `${fmt} 다운로드 (${this.outputQuality}%)`; mobileText = '저장'; }
-        else { label = 'PNG 다운로드 (무손실)'; mobileText = '저장'; }
+        else { label = 'JPG 다운로드 (고화질)'; mobileText = '저장'; }
         const btnLabel = this.downloadBtn.querySelector('.btn-label');
         if (btnLabel) btnLabel.textContent = label;
         const mobileLabel = this.mobileTabBar?.querySelector('[data-tab="download"] span');
@@ -1392,11 +1425,28 @@ export class AppBase {
     updateInfo() {
         const dims = this.getCanvasDimensions(); const fw = this.getFrameWidth(); const pa = this.getPhotoArea();
         if (this.infoCanvas) this.infoCanvas.textContent = `${dims.width} × ${dims.height} px`;
-        if (this.infoFrame) this.infoFrame.textContent = `${fw} px`;
-        if (this.infoPhoto) this.infoPhoto.textContent = `${pa.width} × ${pa.height} px`;
+        const showFrameInfo = this.appMode !== 'convert';
+        if (this.infoFrame) {
+            this.infoFrame.textContent = `${fw} px`;
+            this.infoFrame.style.display = showFrameInfo ? '' : 'none';
+            if (this.infoFrame.previousElementSibling) this.infoFrame.previousElementSibling.style.display = showFrameInfo ? '' : 'none';
+        }
+        if (this.infoPhoto) {
+            this.infoPhoto.textContent = `${pa.width} × ${pa.height} px`;
+            this.infoPhoto.style.display = showFrameInfo ? '' : 'none';
+            if (this.infoPhoto.previousElementSibling) this.infoPhoto.previousElementSibling.style.display = showFrameInfo ? '' : 'none';
+        }
         if (this.mobileInfoCanvas) this.mobileInfoCanvas.textContent = `${dims.width} × ${dims.height} px`;
-        if (this.mobileInfoFrame) this.mobileInfoFrame.textContent = `${fw} px`;
-        if (this.mobileInfoPhoto) this.mobileInfoPhoto.textContent = `${pa.width} × ${pa.height} px`;
+        if (this.mobileInfoFrame) {
+            this.mobileInfoFrame.textContent = `${fw} px`;
+            this.mobileInfoFrame.style.display = showFrameInfo ? '' : 'none';
+            if (this.mobileInfoFrame.previousElementSibling) this.mobileInfoFrame.previousElementSibling.style.display = showFrameInfo ? '' : 'none';
+        }
+        if (this.mobileInfoPhoto) {
+            this.mobileInfoPhoto.textContent = `${pa.width} × ${pa.height} px`;
+            this.mobileInfoPhoto.style.display = showFrameInfo ? '' : 'none';
+            if (this.mobileInfoPhoto.previousElementSibling) this.mobileInfoPhoto.previousElementSibling.style.display = showFrameInfo ? '' : 'none';
+        }
         const cur = this.currentImage;
         if (cur) {
             const origText = this.appMode === 'split'
@@ -1452,6 +1502,7 @@ export class AppBase {
         const existing = document.querySelector('.toast');
         if (existing) existing.remove();
         const toast = document.createElement('div'); toast.className = 'toast'; toast.textContent = message;
+        toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
         document.body.appendChild(toast);
         requestAnimationFrame(() => { requestAnimationFrame(() => { toast.classList.add('show'); }); });
         setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, duration);

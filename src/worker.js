@@ -430,6 +430,11 @@ function renderLayout(title, description, content, settings, extra = {}) {
         .blog-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
         .blog-tag { display: inline-block; padding: 0.25rem 0.75rem; background: var(--bg); border-radius: 999px; font-size: 0.75rem; color: var(--text-secondary); text-decoration: none; }
         .blog-tag:hover { color: var(--accent); background: #eef0ff; }
+        .blog-post-cta { margin-top: 3rem; padding: 2rem; background: var(--bg); border-radius: var(--radius-lg); text-align: center; border: 1px solid var(--border); }
+        .blog-post-cta p { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+        .blog-cta-btn { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--text); padding: 0.9375rem 2.125rem; border-radius: 999px; text-decoration: none; transition: background 0.3s, transform 0.3s, box-shadow 0.3s; box-shadow: 0 4px 12px -2px rgba(0,0,0,0.2); }
+        .blog-cta-btn:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px -4px rgba(0,0,0,0.25); }
+        .blog-cta-btn svg { width: 14px; height: 14px; }
     </style>
     ${jsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ''}
 </head>
@@ -525,7 +530,7 @@ app.get('/blog/', async (c) => {
             const tags = JSON.parse(post.tags || '[]');
             postsHtml += `
             <article class="blog-card">
-                ${post.cover_image ? `<img class="cover" src="${escapeHtml(post.cover_image)}" alt="${escapeHtml(post.title)}">` : ''}
+                ${post.cover_image ? `<a href="/blog/${escapeHtml(post.slug)}/"><img class="cover" src="${escapeHtml(post.cover_image)}" alt="${escapeHtml(post.title)}" style="display:block;"></a>` : ''}
                 <h2><a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></h2>
                 <div class="meta">
                     <span>${formatDate(post.published_at)}</span>
@@ -598,6 +603,13 @@ app.get('/blog/:slug/', async (c) => {
             ${post.cover_image ? `<img src="${escapeHtml(post.cover_image)}" alt="${escapeHtml(post.title)}" style="width:100%;border-radius:var(--radius-lg);margin-bottom:2rem;">` : ''}
             <div class="blog-post-content">${post.content}</div>
             ${tagsHtml}
+            <div class="blog-post-cta">
+                <p>Photo Frame Maker로 지금 바로 사진을 편집해보세요.</p>
+                <a href="/" class="blog-cta-btn">
+                    <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4,2 13,7.5 4,13"/></svg>
+                    지금 사용해보기
+                </a>
+            </div>
         </article>`;
 
     const makeAbsolute = (url) => (url && url.startsWith('/')) ? siteUrl + url : url;

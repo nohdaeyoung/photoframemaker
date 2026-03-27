@@ -56,7 +56,7 @@ minifyJsDir(jsDir, path.join(WWW, 'js'));
 
 // 5. HTML 파일 복사
 console.log('Copying HTML & assets...');
-const htmlFiles = ['index.html', 'frame.html', 'split.html', 'convert.html', 'exif.html', 'tools.html', 'about.html', 'featured-new.html', 'robots.txt'];
+const htmlFiles = ['index.html', 'frame.html', 'split.html', 'convert.html', 'exif.html', 'tools.html', 'about.html', 'featured.html', 'featured-new.html', 'robots.txt'];
 for (const f of htmlFiles) {
   const src = path.join(__dirname, f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(WWW, f));

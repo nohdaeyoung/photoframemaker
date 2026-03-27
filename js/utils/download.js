@@ -33,6 +33,7 @@ export async function download(app) {
         if (app.isDownloading) {
             app.hideProgress();
             app.setDownloadLock(false);
+            app.showToast('다운로드가 응답하지 않아 취소되었습니다.');
         }
     }, 15000);
 
