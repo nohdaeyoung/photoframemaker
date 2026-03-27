@@ -1072,7 +1072,7 @@ body::after {
 }
 
 .control-section h2 {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--text-muted);
     text-transform: uppercase;
@@ -1542,7 +1542,7 @@ body::after {
 .exif-style-btn:hover { border-color: var(--text-secondary); }
 .exif-style-btn.active { border-color: var(--accent, #333); background: rgba(0,0,0,0.04); color: var(--text); font-weight: 600; }
 .exif-style-btn .style-icon { font-size: 1.2rem; }
-.section-subtitle { font-size: 0.8rem; color: var(--text-secondary); margin: 0.75rem 0 0.4rem; font-weight: 500; }
+.section-subtitle { font-size: 0.75rem; color: var(--text-secondary); margin: 0.75rem 0 0.4rem; font-weight: 500; }
 .exif-field-toggles { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
 .exif-field-toggle { display: flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; color: var(--text); cursor: pointer; }
 .exif-field-toggle.unavailable { opacity: 0.35; pointer-events: none; }
