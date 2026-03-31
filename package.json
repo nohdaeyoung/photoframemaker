@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "Photo Frame Maker by DY",
   "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
     "build": "rm -rf www && node build.js",
     "db:create": "npx wrangler d1 create photoframemaker-blog",
     "db:migrate": "npx wrangler d1 execute photoframemaker-blog --file=./migrations/0001_init.sql",
@@ -31,6 +33,7 @@
     "html-minifier-terser": "^7.2.0",
     "postcss-cli": "^11.0.1",
     "terser": "^5.46.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.2"
   }
 }

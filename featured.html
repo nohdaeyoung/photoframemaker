@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Frame Maker — 사진에 가치를 더하는 가장 완벽한 방법</title>
+  <meta name="description" content="사진에 프레임을 추가하고 고화질로 저장하는 무료 온라인 도구. 프레임, 분할, 변환, EXIF 프레임, AI 업스케일러 5가지 모드. 무료, 회원가입 불필요, 서버 업로드 없음.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://f.324.ing/featured.html">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon_32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon_180x180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://f.324.ing/featured.html">
+  <meta property="og:title" content="Photo Frame Maker — 사진에 가치를 더하는 가장 완벽한 방법">
+  <meta property="og:description" content="무료, 회원가입 불필요, 서버 업로드 없음. 브라우저에서 모든 처리가 이루어집니다.">
+  <meta property="og:image" content="https://f.324.ing/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="Photo Frame Maker by DY">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Photo Frame Maker — 사진에 가치를 더하는 가장 완벽한 방법">
+  <meta name="twitter:description" content="무료, 회원가입 불필요, 서버 업로드 없음.">
+  <meta name="twitter:image" content="https://f.324.ing/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/nav.css">
+
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    a { text-decoration:none; }
+    img { max-width:100%; display:block; }
+
+    /* ── Tokens: Botanical × 324.ing ── */
+    :root {
+      --bg:        #F9F8F4;
+      --bg-clay:   #EAE5DC;
+      --bg-card:   #FFFFFF;
+      --bg-muted:  #F2EFE9;
+      --fg:        #2D3A31;
+      --fg-2:      #5A6358;
+      --fg-muted:  #96998F;
+      --sage:      #8C9A84;
+      --sage-lt:   #C8D4C2;
+      --terra:     #C27B66;
+      --accent:    #A87A52;
+      --border:    #E6E2DA;
+      --sh-sm:     0 4px 6px -1px rgba(45,58,49,.05);
+      --sh-md:     0 10px 20px -4px rgba(45,58,49,.07);
+      --sh-lg:     0 20px 40px -8px rgba(45,58,49,.10);
+      --sh-xl:     0 30px 60px -14px rgba(45,58,49,.16);
+      --r-card:    24px;
+      --r-pill:    9999px;
+      --serif:     'Playfair Display', Georgia, serif;
+      --sans:      'DM Sans', -apple-system, 'Noto Sans KR', sans-serif;
+    }
+
+    html { font-size:16px; scroll-behavior:smooth; }
+    body {
+      font-family:var(--sans);
+      background:var(--bg);
+      color:var(--fg);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
+
+    /* ── Paper Grain ── */
+    #grain {
+      pointer-events:none;
+      position:fixed; inset:0; z-index:9999;
+      opacity:.02;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 500 500' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat:repeat;
+    }
+
+    /* ── Layout utils ── */
+    .wrap { width:100%; max-width:1280px; margin:0 auto; padding:0 clamp(1.5rem,5vw,4.5rem); }
+    .label { display:inline-block; font-size:.6875rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--sage); }
+    .divider { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); }
+
+    /* ── Scroll reveal ── */
+    .sr { opacity:0; transform:translateY(24px); transition:opacity .8s ease,transform .8s ease; }
+    .sr.in { opacity:1; transform:none; }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+    /* ── HERO ── */
+    .hero { display:grid; grid-template-columns:1fr 1fr; min-height:calc(100svh - 49px); overflow:hidden; }
+    .hero-content { display:flex; flex-direction:column; justify-content:center; padding:clamp(3rem,5vw,6rem) clamp(2.5rem,5vw,5.5rem); background:var(--bg); }
+    .hero-content .label { margin-bottom:1.5rem; }
+    .hero-h1 { font-family:var(--serif); font-size:clamp(2.25rem,4vw,4rem); font-weight:700; color:var(--fg); line-height:1.1; letter-spacing:-.025em; margin-bottom:1.75rem; }
+    .hero-h1 em { color:var(--accent); font-style:italic; }
+    .hero-p { font-size:1.0625rem; color:var(--fg-2); line-height:1.75; max-width:420px; margin-bottom:2.75rem; }
+    .hero-actions { display:flex; gap:.875rem; align-items:center; flex-wrap:wrap; }
+    .btn-fill { display:inline-flex; align-items:center; gap:.5rem; font-size:.8rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:white; background:var(--fg); padding:.9375rem 2.125rem; border-radius:var(--r-pill); transition:background .3s,transform .3s,box-shadow .3s; box-shadow:var(--sh-md); }
+    .btn-fill:hover { background:var(--terra); transform:translateY(-2px); box-shadow:var(--sh-lg); }
+    .btn-outline { display:inline-flex; align-items:center; gap:.5rem; font-size:.8rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--sage); border:1px solid var(--sage-lt); padding:.9375rem 2.125rem; border-radius:var(--r-pill); transition:border-color .3s,color .3s,transform .3s; }
+    .btn-outline:hover { border-color:var(--sage); color:var(--fg); transform:translateY(-1px); }
+    .hero-trust { margin-top:2rem; display:flex; gap:1.5rem; flex-wrap:wrap; }
+    .hero-trust span { font-size:.75rem; color:var(--fg-muted); display:flex; align-items:center; gap:.375rem; }
+    .hero-trust span::before { content:'✓'; color:var(--sage); font-weight:700; }
+
+    /* Right: EXIF frame mockup */
+    .hero-visual { background:var(--bg-clay); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:3rem 2.5rem; }
+    .hero-visual::before { content:''; position:absolute; inset:0; background:linear-gradient(145deg,rgba(140,154,132,.15) 0%,transparent 60%); }
+    .exif-mockup { position:relative; z-index:1; width:min(340px,80%); background:white; border-radius:16px; box-shadow:var(--sh-xl); overflow:hidden; transform:rotate(-1.5deg); transition:transform .8s ease, box-shadow .8s ease; }
+    .exif-mockup:hover { transform:rotate(0deg); box-shadow:0 40px 80px -20px rgba(45,58,49,.22); }
+    .exif-photo-wrap { width:100%; aspect-ratio:4/3; overflow:hidden; position:relative; }
+    .exif-photo-wrap img { width:100%; height:100%; object-fit:cover; transition:transform 1s ease; }
+    .exif-mockup:hover .exif-photo-wrap img { transform:scale(1.04); }
+    .exif-photo-fallback { width:100%; height:100%; background:linear-gradient(135deg,var(--bg-clay),var(--sage-lt)); }
+    .exif-frame-bar { display:flex; align-items:center; justify-content:space-between; padding:.625rem .875rem; background:white; }
+    .exif-cam-info { display:flex; flex-direction:column; gap:.2rem; }
+    .exif-cam-name { font-size:.6875rem; font-weight:600; color:var(--fg); letter-spacing:.02em; }
+    .exif-cam-settings { display:flex; gap:.375rem; font-size:.5625rem; color:var(--fg-muted); font-family:monospace; letter-spacing:.03em; }
+    .exif-cam-logo { color:var(--fg-2); }
+    .exif-cam-logo svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.5; }
+    .hero-badge-float { position:absolute; bottom:2.5rem; right:2.5rem; z-index:2; background:white; border-radius:12px; padding:.75rem 1.125rem; box-shadow:var(--sh-lg); display:flex; flex-direction:column; gap:.2rem; }
+    .badge-sub { font-size:.5625rem; letter-spacing:.12em; text-transform:uppercase; color:var(--sage); }
+    .badge-main { font-size:.875rem; font-weight:600; color:var(--fg); }
+
+    /* ── STATS ── */
+    .stats { background:var(--fg); }
+    .stats-grid { display:grid; grid-template-columns:repeat(5,1fr); }
+    .stat { padding:2rem 1.5rem; border-right:1px solid rgba(255,255,255,.08); display:flex; flex-direction:column; gap:.375rem; align-items:center; justify-content:center; text-align:center; }
+    .stat:last-child { border-right:none; }
+    .stat-n { font-family:var(--serif); font-size:2.25rem; font-weight:700; color:white; line-height:1; }
+    .stat-l { font-size:.6875rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.35); }
+
+    /* ── SECTION HEADERS ── */
+    .sec-head { text-align:center; margin-bottom:clamp(3rem,5vw,5rem); }
+    .sec-head .label { margin-bottom:1rem; }
+    .sec-h2 { font-family:var(--serif); font-size:clamp(2rem,3.5vw,3.25rem); font-weight:700; color:var(--fg); line-height:1.1; letter-spacing:-.02em; margin-bottom:1.25rem; }
+    .sec-h2 em { color:var(--accent); font-style:italic; }
+    .sec-p { font-size:1.0625rem; color:var(--fg-2); max-width:480px; margin:0 auto; line-height:1.75; }
+
+    /* ── FEATURES ── */
+    .features { padding:clamp(5rem,8vw,9rem) 0; }
+    .feat-grid { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; }
+    .feat-card { background:var(--bg-card); border-radius:var(--r-card); border:1px solid var(--border); overflow:hidden; transition:transform .4s ease, box-shadow .4s ease; display:flex; flex-direction:column; }
+    .feat-card:hover { transform:translateY(-6px); box-shadow:var(--sh-xl); }
+    .feat-card.stagger { transform:translateY(40px); }
+    .feat-card.stagger.in { transform:translateY(0); }
+    .feat-card.stagger:hover { transform:translateY(-6px) !important; }
+
+    /* AI Upscaler — full width */
+    .feat-card-wide { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; }
+    .feat-card-wide .feat-vis { border-radius:0; aspect-ratio:auto; min-height:260px; }
+    .feat-card-wide .feat-body { padding:2.5rem; display:flex; flex-direction:column; gap:1.25rem; justify-content:center; }
+
+    .feat-vis { aspect-ratio:4/3; background:var(--bg-muted); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .feat-body { padding:2rem; display:flex; flex-direction:column; gap:1rem; flex:1; }
+    .feat-icon { width:44px; height:44px; background:var(--bg-muted); border-radius:12px; display:flex; align-items:center; justify-content:center; }
+    .feat-icon svg { width:22px; height:22px; fill:none; stroke:var(--sage); stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+    .feat-h3 { font-family:var(--serif); font-size:1.5rem; font-weight:700; color:var(--fg); line-height:1.2; margin-top:.25rem; }
+    .feat-h3 em { color:var(--accent); font-style:italic; }
+    .feat-desc { font-size:.9375rem; color:var(--fg-2); line-height:1.75; }
+    .feat-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .feat-tag { font-size:.6875rem; letter-spacing:.08em; color:var(--sage); border:1px solid var(--sage-lt); padding:.25rem .75rem; border-radius:var(--r-pill); }
+    .feat-badge-new { font-size:.625rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:white; background:var(--terra); padding:.2rem .625rem; border-radius:var(--r-pill); }
+    .feat-link { display:inline-flex; align-items:center; gap:.375rem; font-size:.75rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-top:.25rem; transition:gap .2s; }
+    .feat-link:hover { gap:.625rem; }
+    .feat-link svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .feat-btn { display:inline-flex; align-items:center; gap:.375rem; font-size:.6875rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:white; background:var(--accent); border-radius:var(--r-pill); padding:.4375rem 1.125rem; text-decoration:none; transition:background .2s,gap .2s,transform .2s,box-shadow .2s; cursor:pointer; line-height:1; margin-top:auto; align-self:flex-start; box-shadow:0 2px 8px -2px color-mix(in srgb,var(--accent) 45%,transparent); }
+    .feat-btn:hover { background:var(--terra); gap:.5625rem; transform:translateY(-1px); box-shadow:0 6px 16px -4px color-mix(in srgb,var(--terra) 45%,transparent); }
+    .feat-btn svg { width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; transition:transform .2s; }
+    .feat-btn:hover svg { transform:translateX(2px); }
+
+    /* ── Feature Visuals ── */
+    .v-frame { width:100px; height:80px; background:white; border:8px solid var(--fg); border-radius:4px; box-shadow:var(--sh-md); position:relative; }
+    .v-frame-photo { position:absolute; inset:0; background:linear-gradient(135deg,var(--sage-lt),var(--sage)); }
+    .v-split { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; width:90px; height:90px; }
+    .v-split-c { background:linear-gradient(135deg,var(--bg-clay),var(--sage-lt)); border-radius:2px; }
+    .v-convert { display:flex; align-items:center; gap:1rem; }
+    .v-conv-a { width:48px; height:60px; background:var(--bg-clay); border-radius:4px; border:1px solid var(--border); }
+    .v-conv-arrow { font-size:1.5rem; color:var(--sage); }
+    .v-conv-b { width:60px; height:60px; background:var(--sage-lt); border-radius:6px; border:1px solid var(--border); }
+    .v-exif { width:88px; display:flex; flex-direction:column; gap:4px; }
+    .v-exif-photo { aspect-ratio:3/2; background:linear-gradient(135deg,var(--bg-clay),var(--sage)); border-radius:3px; }
+    .v-exif-hr { height:1px; background:var(--border); }
+    .v-exif-row { display:flex; gap:6px; justify-content:center; padding:4px 0; }
+    .v-exif-dot { width:18px; height:6px; background:var(--bg-clay); border-radius:2px; }
+
+    /* AI Upscaler visual */
+    .v-upscale { display:flex; align-items:center; justify-content:center; gap:1.5rem; width:100%; height:100%; padding:2.5rem; }
+    .v-ups-small { width:56px; height:56px; background:var(--bg-clay); border-radius:6px; border:1px solid var(--border); position:relative; overflow:hidden; flex-shrink:0; }
+    .v-ups-small::after { content:''; position:absolute; inset:4px; background:linear-gradient(135deg,var(--sage-lt),var(--sage)); border-radius:3px; filter:blur(1.5px); }
+    .v-ups-badge { display:flex; flex-direction:column; align-items:center; gap:.125rem; flex-shrink:0; }
+    .v-ups-badge-label { font-size:.5625rem; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+    .v-ups-badge-num { font-family:var(--serif); font-size:2rem; font-weight:700; color:var(--terra); line-height:1; }
+    .v-ups-large { width:100px; height:100px; background:var(--bg-clay); border-radius:12px; border:1px solid rgba(255,255,255,.15); position:relative; overflow:hidden; box-shadow:0 20px 40px -8px rgba(0,0,0,.3); flex-shrink:0; }
+    .v-ups-large::after { content:''; position:absolute; inset:6px; background:linear-gradient(135deg,var(--sage-lt),var(--sage)); border-radius:6px; }
+
+    /* ── FRAME COLORS ── */
+    .colors-sec { padding:clamp(5rem,8vw,9rem) 0; }
+    .color-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .color-card { background:var(--bg-card); border-radius:var(--r-card); border:1px solid var(--border); overflow:hidden; transition:transform .4s ease, box-shadow .4s ease; }
+    .color-card:hover { transform:translateY(-4px); box-shadow:var(--sh-lg); }
+    .color-vis { aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .color-label-wrap { padding:1.5rem 1.75rem; }
+    .color-title { font-size:1rem; font-weight:600; color:var(--fg); margin-bottom:.5rem; }
+    .color-desc { font-size:.875rem; color:var(--fg-2); line-height:1.7; }
+    .cv-white { background:#f0eee9; }
+    .cv-white-inner { width:72px; height:72px; background:white; border-radius:4px; box-shadow:0 2px 12px rgba(45,58,49,.12); display:flex; align-items:center; justify-content:center; }
+    .cv-white-photo { width:52px; height:40px; background:linear-gradient(135deg,var(--sage-lt),var(--sage)); border-radius:2px; }
+    .cv-auto { background:linear-gradient(135deg,#8C9A84,#A87A52,#C27B66); }
+    .cv-auto-inner { display:flex; align-items:center; justify-content:center; width:100%; height:100%; }
+    .cv-auto-bg { width:80px; height:60px; background:rgba(255,255,255,.12); border-radius:6px; display:flex; align-items:center; justify-content:center; }
+    .cv-auto-frame { width:56px; height:42px; background:rgba(255,255,255,.25); border-radius:3px; }
+    .cv-special { background:var(--fg); display:flex; align-items:center; justify-content:center; }
+    .cv-special-row { display:flex; gap:.875rem; }
+    .cv-sp-box { width:48px; height:56px; border-radius:6px; display:flex; align-items:center; justify-content:center; }
+
+    /* ── PREVIEW ── */
+    .preview-sec { padding:clamp(5rem,8vw,9rem) 0; background:var(--bg-muted); }
+    .preview-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .preview-card { background:var(--bg-card); border-radius:var(--r-card); border:1px solid var(--border); overflow:hidden; transition:transform .4s ease, box-shadow .4s ease; }
+    .preview-card:hover { transform:translateY(-4px); box-shadow:var(--sh-lg); }
+    .preview-card.active { border-color:var(--sage); box-shadow:0 0 0 3px rgba(140,154,132,.15); }
+    .preview-vis { aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--bg-muted); }
+    .preview-body { padding:1.5rem 1.75rem; }
+    .preview-tag { font-size:.625rem; letter-spacing:.12em; text-transform:uppercase; color:var(--sage); background:rgba(140,154,132,.1); padding:.25rem .75rem; border-radius:var(--r-pill); display:inline-block; margin-bottom:.75rem; }
+    .preview-title { font-size:1rem; font-weight:600; color:var(--fg); margin-bottom:.5rem; }
+    .preview-desc { font-size:.875rem; color:var(--fg-2); line-height:1.7; }
+    .pv-basic { width:80%; aspect-ratio:4/3; background:var(--bg-clay); border-radius:8px; border:2px dashed var(--border); display:flex; align-items:center; justify-content:center; }
+    .pv-basic-inner { width:70%; aspect-ratio:4/3; background:white; border-radius:4px; box-shadow:var(--sh-md); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .pv-basic-photo { width:100%; height:100%; background:linear-gradient(135deg,var(--bg-clay),var(--sage-lt)); }
+    .pv-feed { background:white; border-radius:8px; box-shadow:var(--sh-md); overflow:hidden; }
+    .pv-feed-header { display:flex; align-items:center; gap:.5rem; padding:.5rem .625rem; }
+    .pv-feed-avatar { width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,var(--sage),var(--terra)); flex-shrink:0; }
+    .pv-feed-name { font-size:.5625rem; font-weight:600; color:#1a1a1a; }
+    .pv-feed-post { width:100%; aspect-ratio:1; background:linear-gradient(135deg,var(--bg-clay),var(--sage-lt)); overflow:hidden; }
+    .pv-feed-bar { padding:.375rem .625rem; }
+    .pv-feed-actions { display:flex; gap:.375rem; margin-bottom:.25rem; }
+    .pv-feed-icon { width:14px; height:14px; background:var(--bg-muted); border-radius:50%; }
+    .pv-feed-likes { font-size:.5rem; font-weight:600; color:#1a1a1a; }
+    .pv-profile { background:white; border-radius:8px; box-shadow:var(--sh-md); overflow:hidden; padding:.625rem; }
+    .pv-profile-header { display:flex; align-items:center; gap:.5rem; margin-bottom:.5rem; }
+    .pv-profile-ava { width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,var(--sage),var(--terra)); flex-shrink:0; }
+    .pv-profile-info { display:flex; flex-direction:column; gap:.1rem; }
+    .pv-profile-name { font-size:.5625rem; font-weight:600; color:#1a1a1a; }
+    .pv-profile-sub { font-size:.4375rem; color:#888; }
+    .pv-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5px; }
+    .pv-grid-cell { aspect-ratio:1; background:var(--bg-muted); border-radius:1px; }
+    .pv-grid-cell.active-cell { outline:1.5px solid var(--sage); outline-offset:-1px; overflow:hidden; }
+
+    /* ── EXIF STYLES ── */
+    .exif-sec { padding:clamp(5rem,8vw,9rem) 0; background:var(--fg); }
+    .exif-sec .sec-head .label { color:rgba(255,255,255,.4); }
+    .exif-sec .sec-h2 { color:white; }
+    .exif-sec .sec-h2 em { color:var(--terra); }
+    .exif-sec .sec-p { color:rgba(255,255,255,.45); }
+    .exif-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+    .exif-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:16px; overflow:hidden; transition:transform .4s ease, box-shadow .4s ease; }
+    .exif-card:hover { transform:translateY(-4px); box-shadow:0 20px 40px -8px rgba(0,0,0,.3); }
+    .exif-vis { aspect-ratio:4/3; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .exif-body { padding:1.25rem 1.375rem; }
+    .exif-body .label { color:rgba(255,255,255,.25); margin-bottom:.375rem; }
+    .exif-body-title { font-size:.9375rem; font-weight:600; color:rgba(255,255,255,.8); margin:.375rem 0 .5rem; }
+    .exif-body-desc { font-size:.8125rem; color:rgba(255,255,255,.35); line-height:1.7; }
+
+    /* ── PROCESS ── */
+    .process-sec { padding:clamp(5rem,8vw,9rem) 0; }
+    .process-row { display:grid; grid-template-columns:repeat(4,1fr); gap:3rem; position:relative; }
+    .process-row::before { content:''; position:absolute; top:2rem; left:calc(12.5% + 1rem); right:calc(12.5% + 1rem); height:1px; background:linear-gradient(90deg,var(--border),var(--sage-lt),var(--border)); }
+    .process-step { text-align:center; }
+    .step-num { width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; font-family:var(--serif); font-size:1.375rem; font-weight:700; color:var(--fg); position:relative; z-index:1; background:var(--bg); border:1.5px solid var(--border); box-shadow:var(--sh-sm); }
+    .step-title { font-size:1rem; font-weight:600; color:var(--fg); margin-bottom:.625rem; }
+    .step-desc { font-size:.875rem; color:var(--fg-2); line-height:1.75; }
+
+    /* ── FAQ ── */
+    .faq-sec { padding:clamp(5rem,8vw,9rem) 0; background:var(--bg-muted); }
+    .faq-list { max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:.5rem; }
+    .faq-item { background:var(--bg-card); border-radius:16px; border:1px solid var(--border); overflow:hidden; transition:box-shadow .3s; }
+    .faq-item:hover { box-shadow:var(--sh-md); }
+    .faq-q { width:100%; display:flex; justify-content:space-between; align-items:center; padding:1.25rem 1.5rem; background:none; border:none; cursor:pointer; font-size:1rem; font-weight:500; color:var(--fg); text-align:left; transition:color .25s; }
+    .faq-q:hover { color:var(--accent); }
+    .faq-q-icon { width:24px; height:24px; flex-shrink:0; color:var(--sage); }
+    .faq-q-icon svg { width:12px; height:12px; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; transition:transform .4s; }
+    .faq-item.open .faq-q-icon svg { transform:rotate(45deg); }
+    .faq-a { max-height:0; overflow:hidden; opacity:0; transition:max-height .5s ease, opacity .4s ease; }
+    .faq-a-inner { padding:0 1.5rem 1.25rem; font-size:.9375rem; color:var(--fg-2); line-height:1.75; }
+    .faq-item.open .faq-a { max-height:220px; opacity:1; }
+    .faq-a a { color:var(--accent); transition:color .25s; }
+    .faq-a a:hover { color:var(--terra); }
+
+    /* ── CTA ── */
+    .cta-sec { padding:clamp(6rem,9vw,10rem) 0; background:var(--fg); position:relative; overflow:hidden; }
+    .cta-sec::before { content:''; position:absolute; width:440px; height:440px; top:-140px; right:-100px; border-radius:50%; border:1px solid rgba(255,255,255,.06); }
+    .cta-sec::after { content:''; position:absolute; width:300px; height:300px; bottom:-90px; left:-70px; border-radius:50%; border:1px solid rgba(255,255,255,.04); }
+    .cta-inner { text-align:center; position:relative; z-index:1; }
+    .cta-inner .label { color:rgba(255,255,255,.38); margin-bottom:1.5rem; }
+    .cta-h2 { font-family:var(--serif); font-size:clamp(2.25rem,4.5vw,4rem); font-weight:700; color:white; line-height:1.08; letter-spacing:-.025em; margin-bottom:1.25rem; }
+    .cta-h2 em { color:var(--terra); font-style:italic; }
+    .cta-p { font-size:1.0625rem; color:rgba(255,255,255,.5); max-width:400px; margin:0 auto 3.25rem; line-height:1.75; }
+    .btn-cta { display:inline-flex; align-items:center; gap:.625rem; font-size:.875rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--fg); background:white; padding:1.125rem 3rem; border-radius:var(--r-pill); transition:background .3s,color .3s,transform .3s,box-shadow .3s; }
+    .btn-cta:hover { background:var(--terra); color:white; transform:translateY(-3px); box-shadow:0 20px 40px -8px rgba(194,123,102,.45); }
+    .cta-chips { margin-top:2.25rem; display:flex; gap:.875rem; justify-content:center; flex-wrap:wrap; }
+    .cta-chip { font-size:.6875rem; letter-spacing:.08em; color:rgba(255,255,255,.3); border:1px solid rgba(255,255,255,.1); padding:.375rem .875rem; border-radius:var(--r-pill); }
+
+    /* ── FOOTER ── */
+    footer { background:var(--fg); border-top:1px solid rgba(255,255,255,.07); padding:1.875rem 0; }
+    .foot-inner { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; }
+    .foot-logo { font-family:var(--serif); font-size:1rem; font-weight:700; color:rgba(255,255,255,.75); }
+    .foot-links { display:flex; gap:1.75rem; list-style:none; }
+    .foot-links a { font-size:.6875rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.3); transition:color .25s; }
+    .foot-links a:hover { color:rgba(255,255,255,.75); }
+    .foot-copy { font-size:.6875rem; color:rgba(255,255,255,.2); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns:1fr 1fr 1fr; }
+      .stat:nth-child(4) { border-top:1px solid rgba(255,255,255,.08); }
+      .color-grid { grid-template-columns:1fr 1fr; }
+      .exif-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns:1fr; min-height:auto; }
+      .hero-content { padding:3.5rem 2rem 4rem; order:2; }
+      .hero-visual { height:min(70vw,480px); order:1; padding:2rem; }
+      .exif-mockup { width:min(280px,70%); transform:rotate(0deg); }
+      .hero-badge-float { display:none; }
+      .stats-grid { grid-template-columns:1fr 1fr; }
+      .stat { border-right:none; border-bottom:1px solid rgba(255,255,255,.08); padding:1.5rem 1rem; }
+      .stat:nth-last-child(-n+2) { border-bottom:none; }
+      .feat-grid { grid-template-columns:1fr; }
+      .feat-card-wide { grid-template-columns:1fr; }
+      .feat-card-wide .feat-vis { min-height:200px; }
+      .feat-card.stagger { transform:none; }
+      .feat-card:hover { transform:translateY(-3px) !important; }
+      .color-grid { grid-template-columns:1fr; }
+      .preview-grid { grid-template-columns:1fr; }
+      .exif-grid { grid-template-columns:1fr; }
+      .process-row { grid-template-columns:1fr 1fr; gap:2rem; }
+      .process-row::before { display:none; }
+    }
+    @media (max-width: 600px) {
+      .hero-visual { height:min(80vw,360px); }
+      .stats-grid { grid-template-columns:1fr 1fr; }
+      .process-row { grid-template-columns:1fr; }
+      .foot-inner { flex-direction:column; align-items:flex-start; }
+      .foot-links { gap:1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="grain" aria-hidden="true"></div>
+
+<div id="site-nav"></div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+
+  <div class="hero-content">
+    <span class="label" data-i18n="feat.hero.label">Photography Tool by DY · 324.ing</span>
+    <h1 class="hero-h1">
+      <span data-i18n="feat.hero.h1a">사진에 가치를 더하는</span><br><em data-i18n="feat.hero.h1em">가장 완벽한</em> <span data-i18n="feat.hero.h1b">방법</span>
+    </h1>
+    <p class="hero-p">
+      <span data-i18n="feat.hero.p1">무료, 회원가입 불필요, 서버 업로드 없음.</span><br>
+      <span data-i18n="feat.hero.p2">브라우저에서 모든 처리가 이루어집니다.</span>
+    </p>
+    <div class="hero-actions">
+      <a href="/" class="btn-fill">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4,2 13,7.5 4,13"/></svg>
+        <span data-i18n="feat.hero.btnStart">지금 사용해보기</span>
+      </a>
+      <a href="#features" class="btn-outline" data-i18n="feat.hero.btnFeatures">기능 보기</a>
+    </div>
+    <div class="hero-trust">
+      <span data-i18n="feat.hero.trust1">완전 무료</span>
+      <span data-i18n="feat.hero.trust2">회원가입 불필요</span>
+      <span data-i18n="feat.hero.trust3">서버 업로드 없음</span>
+      <span data-i18n="feat.hero.trust4">AI 업스케일러 탑재</span>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="exif-mockup">
+      <div class="exif-photo-wrap">
+        <img src="/featured/hero-photo.jpg" alt="사진 예시" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div class="exif-photo-fallback" style="display:none"></div>
+      </div>
+      <div class="exif-frame-bar">
+        <div class="exif-cam-info">
+          <span class="exif-cam-name">FUJIFILM GFX100RF</span>
+          <div class="exif-cam-settings">
+            <span>f/4.0</span><span>·</span><span>1/2500s</span><span>·</span><span>ISO 400</span><span>·</span><span>35mm</span>
+          </div>
+        </div>
+        <div class="exif-cam-logo">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M8.5 3h7l2 3H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2l2-3z"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="hero-badge-float">
+      <span class="badge-sub" data-i18n="feat.hero.badge.sub">EXIF 프레임 디자이너</span>
+      <span class="badge-main" data-i18n="feat.hero.badge.title">10가지 스타일</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><span class="stat-n">5</span><span class="stat-l" data-i18n="feat.stat1">제공 모드</span></div>
+      <div class="stat"><span class="stat-n">7</span><span class="stat-l" data-i18n="feat.stat2">캔버스 비율</span></div>
+      <div class="stat"><span class="stat-n">10</span><span class="stat-l" data-i18n="feat.stat3">EXIF 스타일</span></div>
+      <div class="stat"><span class="stat-n">4×</span><span class="stat-l" data-i18n="feat.stat4">AI 업스케일</span></div>
+      <div class="stat"><span class="stat-n" style="font-size:1.375rem" data-i18n="feat.stat5n">로컬</span><span class="stat-l" data-i18n="feat.stat5">기기 내 처리</span></div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ── FEATURES ── -->
+<section id="features" class="features">
+  <div class="wrap">
+    <div class="sec-head sr">
+      <span class="label">Features</span>
+      <h2 class="sec-h2"><span data-i18n="feat.features.h2a">하나의 도구,</span><br><em data-i18n="feat.features.h2em">다섯 가지 가능성</em></h2>
+      <p class="sec-p" data-i18n="feat.features.p">각기 다른 상황을 위해 설계된 5가지 사진 편집 모드</p>
+    </div>
+    <div class="feat-grid">
+
+      <!-- Frame -->
+      <div class="feat-card sr d1">
+        <div class="feat-vis"><div class="v-frame"><div class="v-frame-photo"></div></div></div>
+        <div class="feat-body">
+          <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg></div>
+          <div><span class="label">Mode 01</span><h3 class="feat-h3"><span data-i18n="feat.frame.h3">프레임</span> <em data-i18n="feat.frame.h3em">모드</em></h3></div>
+          <p class="feat-desc" data-i18n="feat.frame.desc">사진 둘레에 여백(프레임)을 추가합니다. 7가지 비율을 지원하며 두께를 % 또는 px로 자유롭게 조절할 수 있습니다. 최대 10장까지 한 번에 처리해 ZIP으로 다운로드.</p>
+          <div class="feat-tags">
+            <span class="feat-tag" data-i18n="feat.frame.tag1">7가지 비율</span>
+            <span class="feat-tag" data-i18n="feat.frame.tag2">% / px 두께 조절</span>
+            <span class="feat-tag" data-i18n="feat.frame.tag3">커스텀 색상</span>
+            <span class="feat-tag" data-i18n="feat.frame.tag4">최대 10장 배치</span>
+          </div>
+          <a href="/frame.html" class="feat-btn">
+            <span data-i18n="feat.frame.btn">프레임 모드 열기</span>
+            <svg viewBox="0 0 16 16"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Split -->
+      <div class="feat-card stagger sr d2">
+        <div class="feat-vis">
+          <div class="v-split">
+            <div class="v-split-c"></div><div class="v-split-c"></div><div class="v-split-c"></div>
+            <div class="v-split-c"></div><div class="v-split-c"></div><div class="v-split-c"></div>
+            <div class="v-split-c"></div><div class="v-split-c"></div><div class="v-split-c"></div>
+          </div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg></div>
+          <div><span class="label">Mode 02</span><h3 class="feat-h3"><span data-i18n="feat.split.h3">분할</span> <em data-i18n="feat.split.h3em">모드</em></h3></div>
+          <p class="feat-desc" data-i18n="feat.split.desc">하나의 사진을 여러 컷으로 분할합니다. 가로/세로 방향을 선택해 인스타 멀티포스팅 콘텐츠를 쉽게 만들 수 있습니다.</p>
+          <div class="feat-tags">
+            <span class="feat-tag" data-i18n="feat.split.tag1">가로/세로 분할</span>
+            <span class="feat-tag" data-i18n="feat.split.tag2">멀티포스팅</span>
+            <span class="feat-tag" data-i18n="feat.split.tag3">인스타 그리드</span>
+          </div>
+          <a href="/split.html" class="feat-btn">
+            <span data-i18n="feat.split.btn">분할 모드 열기</span>
+            <svg viewBox="0 0 16 16"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Convert -->
+      <div class="feat-card sr d3">
+        <div class="feat-vis"><div class="v-convert"><div class="v-conv-a"></div><span class="v-conv-arrow">→</span><div class="v-conv-b"></div></div></div>
+        <div class="feat-body">
+          <div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/><path d="M13 3l8 8h-8z"/><path d="M3 13l8 8v-8z"/></svg></div>
+          <div><span class="label">Mode 03</span><h3 class="feat-h3"><span data-i18n="feat.convert.h3">변환</span> <em data-i18n="feat.convert.h3em">모드</em></h3></div>
+          <p class="feat-desc" data-i18n="feat.convert.desc">이미지 포맷을 원하는 형식으로 변환합니다. JPG/PNG/WebP를 지원하며 품질을 직접 조절해 파일 크기를 최적화할 수 있습니다. 최대 10장 일괄 변환.</p>
+          <div class="feat-tags">
+            <span class="feat-tag">JPG / PNG / WebP</span>
+            <span class="feat-tag" data-i18n="feat.convert.tag2">품질 직접 조절</span>
+            <span class="feat-tag" data-i18n="feat.convert.tag3">비율 변환</span>
+            <span class="feat-tag" data-i18n="feat.convert.tag4">최대 10장 배치</span>
+          </div>
+          <a href="/convert.html" class="feat-btn">
+            <span data-i18n="feat.convert.btn">변환 모드 열기</span>
+            <svg viewBox="0 0 16 16"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- EXIF -->
+      <div class="feat-card stagger sr d4">
+        <div class="feat-vis">
+          <div class="v-exif">
+            <div class="v-exif-photo"></div>
+            <div class="v-exif-hr"></div>
+            <div class="v-exif-row">
+              <div class="v-exif-dot"></div><div class="v-exif-dot"></div>
+              <div class="v-exif-dot"></div><div class="v-exif-dot"></div>
+            </div>
+          </div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="11" r="3"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/></svg></div>
+          <div style="display:flex;align-items:center;gap:.625rem;flex-wrap:wrap;">
+            <span class="label">Mode 04</span>
+            <span class="feat-badge-new" data-i18n="feat.exif.badge">V2 업데이트</span>
+          </div>
+          <h3 class="feat-h3">EXIF <em data-i18n="feat.exif.h3em">프레임</em></h3>
+          <p class="feat-desc" data-i18n="feat.exif.desc">촬영 정보를 감각적인 프레임으로 표현합니다. 10가지 스타일 중 하나를 골라 사진에 클릭 한 번으로 첨부하고 EXIF 정보를 자동으로 채워보세요.</p>
+          <div class="feat-tags">
+            <span class="feat-tag" data-i18n="feat.exif.tag1">10가지 스타일</span>
+            <span class="feat-tag" data-i18n="feat.exif.tag2">자동 EXIF 파싱</span>
+            <span class="feat-tag" data-i18n="feat.exif.tag3">다크 / 라이트 모드</span>
+          </div>
+          <a href="/newexif/" class="feat-btn">
+            <span data-i18n="feat.exif.btn">V2 EXIF 디자이너 열기</span>
+            <svg viewBox="0 0 16 16"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- AI Upscaler — full width -->
+      <div class="feat-card feat-card-wide sr d1">
+        <div class="feat-vis" style="background:linear-gradient(135deg,var(--fg),#3a4f42);">
+          <div class="v-upscale">
+            <div class="v-ups-small"></div>
+            <div class="v-ups-badge">
+              <span class="v-ups-badge-label">AI</span>
+              <span class="v-ups-badge-num">4×</span>
+            </div>
+            <div class="v-ups-large"></div>
+          </div>
+        </div>
+        <div class="feat-body">
+          <div class="feat-icon" style="background:rgba(194,123,102,.15);">
+            <svg viewBox="0 0 24 24" style="stroke:var(--terra)"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div style="display:flex;align-items:center;gap:.625rem;flex-wrap:wrap;">
+            <span class="label">Mode 05</span>
+            <span class="feat-badge-new">NEW</span>
+          </div>
+          <h3 class="feat-h3">AI <em data-i18n="feat.upscale.h3em">업스케일러</em></h3>
+          <p class="feat-desc" data-i18n="feat.upscale.desc">Real-ESRGAN 딥러닝 모델로 사진을 4배 해상도로 업스케일합니다. 흐릿한 사진, 작은 이미지, 오래된 필름 스캔도 선명하게 복원하세요. 모든 처리는 브라우저 내에서 이루어집니다 — 사진은 서버로 전송되지 않습니다.</p>
+          <div class="feat-tags">
+            <span class="feat-tag" data-i18n="feat.upscale.tag1">Real-ESRGAN 모델</span>
+            <span class="feat-tag" data-i18n="feat.upscale.tag2">4× 초고화질</span>
+            <span class="feat-tag" data-i18n="feat.upscale.tag3">AI 노이즈 제거</span>
+            <span class="feat-tag" data-i18n="feat.upscale.tag4">브라우저 내 처리</span>
+          </div>
+          <a href="/upscale/" class="feat-btn">
+            <span data-i18n="feat.upscale.btn">AI 업스케일러 열기</span>
+            <svg viewBox="0 0 16 16"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ── FRAME COLORS ── -->
+<section class="colors-sec">
+  <div class="wrap">
+    <div class="sec-head sr">
+      <span class="label">Customization</span>
+      <h2 class="sec-h2"><span data-i18n="feat.colors.h2a">내 사진에 맞는</span><br><em data-i18n="feat.colors.h2em">프레임</em><span data-i18n="feat.colors.h2b">을 골라보세요</span></h2>
+      <p class="sec-p" data-i18n="feat.colors.p">자동 색상 추출부터 그라디언트, 특수 스타일까지</p>
+    </div>
+    <div class="color-grid">
+      <div class="color-card sr d1">
+        <div class="color-vis cv-white"><div class="cv-white-inner"><div class="cv-white-photo"></div></div></div>
+        <div class="color-label-wrap">
+          <p class="color-title" data-i18n="feat.colors.card1title">화이트톤</p>
+          <p class="color-desc" data-i18n="feat.colors.card1desc">클래식한 흰색 프레임. 어떤 사진과도 잘 어울리는 가장 기본적이고 깔끔한 선택.</p>
+        </div>
+      </div>
+      <div class="color-card sr d2">
+        <div class="color-vis cv-auto"><div class="cv-auto-inner"><div class="cv-auto-bg"><div class="cv-auto-frame"></div></div></div></div>
+        <div class="color-label-wrap">
+          <p class="color-title" data-i18n="feat.colors.card2title">자동 색상 · 그라디언트</p>
+          <p class="color-desc" data-i18n="feat.colors.card2desc">사진에서 주요 색상을 자동 추출하거나 감각적인 그라디언트 프레임으로 사진을 더욱 돋보이게.</p>
+        </div>
+      </div>
+      <div class="color-card sr d3">
+        <div class="color-vis cv-special">
+          <div class="cv-special-row">
+            <div class="cv-sp-box" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);"><div style="width:32px;height:32px;background:linear-gradient(135deg,#3a4a3d,#8C9A84);border-radius:3px;"></div></div>
+            <div class="cv-sp-box" style="background:#111;border:1px solid rgba(255,255,255,.15);"><div style="width:32px;height:32px;background:linear-gradient(135deg,#1a1a1c,#333);border-radius:3px;"></div></div>
+            <div class="cv-sp-box" style="background:rgba(168,122,82,.2);border:1px solid rgba(168,122,82,.3);"><div style="width:32px;height:32px;background:linear-gradient(135deg,#A87A52,#C27B66);border-radius:3px;"></div></div>
+          </div>
+        </div>
+        <div class="color-label-wrap">
+          <p class="color-title" data-i18n="feat.colors.card3title">특수 스타일</p>
+          <p class="color-desc" data-i18n="feat.colors.card3desc">다크, 빈티지, 필름 등 분위기 있는 특수 프레임 스타일로 사진에 개성을 더하세요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ── PREVIEW MODES ── -->
+<section class="preview-sec">
+  <div class="wrap">
+    <div class="sec-head sr">
+      <span class="label">Preview</span>
+      <h2 class="sec-h2"><span data-i18n="feat.preview.h2a">인스타그램 업로드 전에</span><br><em data-i18n="feat.preview.h2em">미리 확인</em><span data-i18n="feat.preview.h2b">하세요</span></h2>
+      <p class="sec-p" data-i18n="feat.preview.p">실제 피드, 프로필 그리드에서 어떻게 보일지 미리 볼 수 있습니다</p>
+    </div>
+    <div class="preview-grid">
+      <div class="preview-card sr d1">
+        <div class="preview-vis"><div class="pv-basic"><div class="pv-basic-inner"><div class="pv-basic-photo"></div></div></div></div>
+        <div class="preview-body">
+          <span class="preview-tag" data-i18n="feat.preview1.tag">기본 모드</span>
+          <p class="preview-title" data-i18n="feat.preview1.title">순수 캔버스 미리보기</p>
+          <p class="preview-desc" data-i18n="feat.preview1.desc">편집된 사진을 순수한 캔버스 위에서 확인합니다. 최종 결과물을 가장 정확하게 확인할 수 있는 기본 뷰.</p>
+        </div>
+      </div>
+      <div class="preview-card active sr d2">
+        <div class="preview-vis" style="background:#fafafa;">
+          <div class="pv-feed" style="width:85%;">
+            <div class="pv-feed-header"><div class="pv-feed-avatar"></div><span class="pv-feed-name">@yourname</span></div>
+            <div class="pv-feed-post"><img src="/featured/hero-photo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.parentElement.style.background='linear-gradient(135deg,#EAE5DC,#C8D4C2)';this.remove()"></div>
+            <div class="pv-feed-bar"><div class="pv-feed-actions"><div class="pv-feed-icon"></div><div class="pv-feed-icon"></div><div class="pv-feed-icon"></div></div><div class="pv-feed-likes">좋아요 248개</div></div>
+          </div>
+        </div>
+        <div class="preview-body">
+          <span class="preview-tag" style="background:rgba(140,154,132,.15);" data-i18n="feat.preview2.tag">피드 모드</span>
+          <p class="preview-title" data-i18n="feat.preview2.title">실제 Instagram 피드처럼</p>
+          <p class="preview-desc" data-i18n="feat.preview2.desc">인스타그램 피드에서 실제로 어떻게 보이는지 확인합니다. 업로드 전 최종 확인에 가장 유용합니다.</p>
+        </div>
+      </div>
+      <div class="preview-card sr d3">
+        <div class="preview-vis" style="background:#fafafa;">
+          <div class="pv-profile" style="width:85%;">
+            <div class="pv-profile-header"><div class="pv-profile-ava"></div><div class="pv-profile-info"><span class="pv-profile-name">yourname</span><span class="pv-profile-sub">게시물 48개</span></div></div>
+            <div class="pv-grid">
+              <div class="pv-grid-cell"></div><div class="pv-grid-cell"></div>
+              <div class="pv-grid-cell active-cell" style="overflow:hidden;"><img src="/featured/hero-photo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.remove()"></div>
+              <div class="pv-grid-cell"></div><div class="pv-grid-cell"></div><div class="pv-grid-cell"></div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-body">
+          <span class="preview-tag" data-i18n="feat.preview3.tag">프로필 모드</span>
+          <p class="preview-title" data-i18n="feat.preview3.title">프로필 그리드 형태로</p>
+          <p class="preview-desc" data-i18n="feat.preview3.desc">프로필 그리드에서 다른 사진들과 어떤 조화를 이루는지 확인합니다. 일관된 피드 구성에 도움이 됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ── EXIF STYLES ── -->
+<section class="exif-sec">
+  <div class="wrap">
+    <div class="sec-head sr">
+      <span class="label">EXIF Frame Styles</span>
+      <h2 class="sec-h2"><span data-i18n="feat.exifsec.h2a">촬영 정보를</span><br><em data-i18n="feat.exifsec.h2em">감각적으로</em> <span data-i18n="feat.exifsec.h2b">담다</span></h2>
+      <p class="sec-p"><span data-i18n="feat.exifsec.p">10가지 EXIF 스타일로 카메라 정보를 사진과 함께 표현하세요</span> &nbsp;·&nbsp; <a href="/newexif/" style="color:var(--terra);" data-i18n="feat.exifsec.link">V2에서 사용해보기 →</a></p>
+    </div>
+    <div class="exif-grid">
+
+      <div class="exif-card sr d1">
+        <div class="exif-vis" style="background:#1A1A18;padding:1.25rem;">
+          <div style="background:#1A1A18;width:88%;margin:0 auto;border:.5px solid #333330;">
+            <div style="width:100%;aspect-ratio:3/2;background:linear-gradient(135deg,#2d3a31,#3a4a3d);"></div>
+            <div style="height:.5px;background:#333330;"></div>
+            <div style="padding:8px 12px;display:flex;justify-content:space-between;align-items:flex-end;">
+              <div><div style="font-size:8px;font-weight:600;color:#E8E8E2;font-family:monospace;letter-spacing:.04em;">PROVIA / STANDARD</div><div style="font-size:7px;color:#6A6A62;font-family:monospace;">FUJIFILM · 35mm</div></div>
+              <div style="font-size:7.5px;color:#6A6A62;font-family:monospace;">'26.03</div>
+            </div>
+          </div>
+        </div>
+        <div class="exif-body"><span class="label">Style 01</span><p class="exif-body-title" data-i18n="feat.exifstyle1.title">후지필름 레시피</p><p class="exif-body-desc" data-i18n="feat.exifstyle1.desc">필름 시뮬레이션 레시피와 촬영 설정을 담은 감성적인 스타일.</p></div>
+      </div>
+
+      <div class="exif-card sr d2">
+        <div class="exif-vis" style="background:linear-gradient(135deg,#2d3a31,#8c9a84);position:relative;overflow:hidden;min-height:160px;">
+          <div style="position:absolute;bottom:.75rem;left:.75rem;right:.75rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:8px;">
+            <div style="width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+            <div><div style="font-size:7.5px;font-weight:600;color:white;">LEICA CAMERA AG</div><div style="font-size:6.5px;color:rgba(255,255,255,.75);">35mm · f/2.8 · 1/500s · ISO 400</div></div>
+          </div>
+        </div>
+        <div class="exif-body"><span class="label">Style 02</span><p class="exif-body-title" data-i18n="feat.exifstyle2.title">글라스모피즘</p><p class="exif-body-desc" data-i18n="feat.exifstyle2.desc">사진 위에 반투명 유리 카드 오버레이. 이미지를 가리지 않으면서 정보를 표시합니다.</p></div>
+      </div>
+
+      <div class="exif-card sr d3">
+        <div class="exif-vis" style="background:#000;padding:1.25rem;">
+          <div style="background:#000;width:88%;margin:0 auto;">
+            <div style="width:100%;aspect-ratio:3/2;background:linear-gradient(135deg,#1a1a1a,#333);"></div>
+            <div style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;align-items:center;gap:5px;"><div style="width:6px;height:6px;border-radius:50%;background:#E60012;flex-shrink:0;"></div><span style="font-size:7.5px;font-weight:700;letter-spacing:3px;color:white;text-transform:uppercase;">LEICA</span></div>
+              <div style="text-align:right;"><div style="font-size:8px;color:white;font-weight:300;letter-spacing:.5px;">35mm f/2.8</div><div style="font-size:7px;color:#666;letter-spacing:.5px;">1/500s ISO400</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="exif-body"><span class="label">Style 03</span><p class="exif-body-title" data-i18n="feat.exifstyle3.title">라이카 룩스</p><p class="exif-body-desc" data-i18n="feat.exifstyle3.desc">레드 닷과 Helvetica 미니멀리즘. 단호한 흑백 대비로 촬영 정보를 전달합니다.</p></div>
+      </div>
+
+      <div class="exif-card sr d4">
+        <div class="exif-vis" style="background:#e8e3da;padding:1.25rem;">
+          <div style="background:#FAF9F6;box-shadow:0 2px 8px rgba(0,0,0,.1);width:82%;margin:0 auto;padding:7px 7px 18px;">
+            <div style="width:100%;aspect-ratio:3/2;background:linear-gradient(135deg,#c8d4c2,#8c9a84);"></div>
+            <div style="padding:8px 4px 0;display:flex;justify-content:space-between;align-items:flex-end;"><div style="font-size:11px;font-style:italic;color:#3A3A38;font-family:'Caveat',cursive;">FUJIFILM GFX100RF</div><div style="font-size:9px;color:#8A8A82;font-family:'Caveat',cursive;">26.03.17</div></div>
+            <div style="font-size:9px;color:#6A6A65;font-family:'Caveat',cursive;padding:2px 4px 0;">f/4.0 ISO 400 35mm</div>
+          </div>
+        </div>
+        <div class="exif-body"><span class="label">Style 04</span><p class="exif-body-title" data-i18n="feat.exifstyle4.title">폴라로이드</p><p class="exif-body-desc" data-i18n="feat.exifstyle4.desc">필기체로 촬영 정보를 담은 폴라로이드 카드. 아날로그 감성 그대로.</p></div>
+      </div>
+
+      <div class="exif-card sr d1">
+        <div class="exif-vis" style="background:#1a1205;padding:1rem .75rem;">
+          <div style="background:#2D2419;width:90%;margin:0 auto;font-family:monospace;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;height:18px;"><div style="font-size:6px;color:#D4A853;letter-spacing:3px;opacity:.85;">◀ 5 &nbsp;5A</div><div style="display:flex;gap:5px;"><div style="width:8px;height:10px;background:#111;border-radius:2px;border:1px solid rgba(255,255,255,.2);"></div><div style="width:8px;height:10px;background:#111;border-radius:2px;border:1px solid rgba(255,255,255,.2);"></div><div style="width:8px;height:10px;background:#111;border-radius:2px;border:1px solid rgba(255,255,255,.2);"></div></div><div style="font-size:6px;color:#D4A853;letter-spacing:2px;opacity:.85;">6 ▶</div></div>
+            <div style="width:100%;aspect-ratio:3/2;background:linear-gradient(135deg,#1a1a1c,#2d2419);border-left:6px solid #1a1205;border-right:6px solid #1a1205;"></div>
+            <div style="padding:3px 8px 5px;display:flex;justify-content:space-between;"><span style="font-size:6px;color:#D4A853;opacity:.8;">FUJIFILM · GFX100RF</span><span style="font-size:6px;color:#D4A853;opacity:.6;">f/4.0 · ISO400</span></div>
+          </div>
+        </div>
+        <div class="exif-body"><span class="label">Style 05</span><p class="exif-body-title" data-i18n="feat.exifstyle5.title">필름 스트립 네거티브</p><p class="exif-body-desc" data-i18n="feat.exifstyle5.desc">스프로켓 홀과 앰버 톤 마킹. 아날로그 필름 현상 느낌을 재현합니다.</p></div>
+      </div>
+
+      <div class="exif-card sr d2">
+        <div class="exif-vis" style="background:#000;padding:1.25rem;">
+          <div style="background:#000;width:88%;margin:0 auto;">
+            <div style="width:100%;aspect-ratio:3/2;background:linear-gradient(135deg,#1a1a1a,#2d2d2d);border-bottom:1px solid #222;"></div>
+            <div style="padding:10px 12px;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><div style="width:28px;height:28px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f0f0f0" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div><div><div style="font-size:7.5px;font-weight:600;color:#f0f0f0;">FUJIFILM GFX100RF</div><div style="font-size:6.5px;color:#777;">35mm</div></div></div>
+              <div style="display:flex;justify-content:space-around;border-top:1px solid #222;padding-top:6px;"><div style="text-align:center;"><div style="font-size:7.5px;font-weight:600;color:#f0f0f0;">f/4.0</div><div style="font-size:5.5px;color:#555;text-transform:uppercase;letter-spacing:.5px;">Aperture</div></div><div style="text-align:center;"><div style="font-size:7.5px;font-weight:600;color:#f0f0f0;">1/500s</div><div style="font-size:5.5px;color:#555;text-transform:uppercase;letter-spacing:.5px;">Shutter</div></div><div style="text-align:center;"><div style="font-size:7.5px;font-weight:600;color:#f0f0f0;">ISO 400</div><div style="font-size:5.5px;color:#555;text-transform:uppercase;letter-spacing:.5px;">ISO</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="exif-body"><span class="label">Style 06</span><p class="exif-body-title" data-i18n="feat.exifstyle6.title">샷 온</p><p class="exif-body-desc" data-i18n="feat.exifstyle6.desc">카메라 아이콘과 함께 조리개·셔터·ISO를 카드형으로 나열. 다크 UI 감성.</p></div>
+      </div>
+
+      <div class="exif-card sr d3">
+        <div class="exif-vis" style="background:#f5f3ee;padding:1.25rem;">
+          <div style="background:#fff;width:88%;margin:0 auto;padding:8px;">
+            <div style="width:100%;aspect-ratio:3/2;background:linear-gradient(135deg,#3a4a3d,#8c9a84);"></div>
+            <div style="margin-top:10px;padding:0 4px;"><div style="height:1.5px;background:#1A1A1A;margin-bottom:8px;"></div><div style="display:flex;align-items:baseline;gap:5px;margin-bottom:4px;"><span style="font-size:8.5px;font-weight:700;font-family:'Playfair Display',serif;color:#1A1A1A;">FUJIFILM GFX100RF</span><span style="font-size:7px;font-style:italic;font-family:'Playfair Display',serif;color:#555;">GF 35mm</span></div><div style="font-size:6.5px;color:#888;">f/4.0 · 1/2500s · ISO400 · 35mm</div><div style="height:.5px;background:#ccc;margin-top:8px;"></div></div>
+          </div>
+        </div>
+        <div class="exif-body"><span class="label">Style 07</span><p class="exif-body-title" data-i18n="feat.exifstyle7.title">매거진 에디토리얼</p><p class="exif-body-desc" data-i18n="feat.exifstyle7.desc">굵은 룰 라인과 Playfair 세리프체. 잡지 한 페이지처럼 에디토리얼한 분위기.</p></div>
+      </div>
+
+      <div class="exif-card sr d4">
+        <div class="exif-vis" style="background:#060606;padding:1.1rem;">
+          <div style="background:#0A0A0A;width:88%;margin:0 auto;padding:8px;">
+            <div style="display:flex;justify-content:space-between;padding:0 4px 6px;"><div><div style="font-size:10px;font-weight:700;color:#fff;font-family:monospace;">f/4.0</div><div style="font-size:5px;letter-spacing:2px;color:#555;text-transform:uppercase;">APERTURE</div></div><div style="text-align:right;"><div style="font-size:10px;font-weight:700;color:#fff;font-family:monospace;">ISO 400</div><div style="font-size:5px;letter-spacing:2px;color:#555;text-transform:uppercase;">ISO</div></div></div>
+            <div style="width:100%;aspect-ratio:3/2;background:linear-gradient(135deg,#111,#1a1a1a);border:1px solid rgba(255,255,255,.07);"></div>
+            <div style="display:flex;justify-content:space-between;padding:6px 4px 0;"><div><div style="font-size:10px;font-weight:700;color:#fff;font-family:monospace;">35mm</div><div style="font-size:5px;letter-spacing:2px;color:#555;text-transform:uppercase;">FOCAL</div></div><div style="text-align:right;"><div style="font-size:10px;font-weight:700;color:#fff;font-family:monospace;">1/2500s</div><div style="font-size:5px;letter-spacing:2px;color:#555;text-transform:uppercase;">SHUTTER</div></div></div>
+          </div>
+        </div>
+        <div class="exif-body"><span class="label">Style 08</span><p class="exif-body-title" data-i18n="feat.exifstyle8.title">HUD 대시보드</p><p class="exif-body-desc" data-i18n="feat.exifstyle8.desc">초점거리·조리개·셔터·ISO를 사방에 배치한 계기판 스타일. 테크니컬하고 강렬한 분위기.</p></div>
+      </div>
+
+      <div class="exif-card sr d1">
+        <div class="exif-vis" style="background:#f0ede7;padding:1.25rem;">
+          <div style="background:#fff;width:82%;margin:0 auto;">
+            <div style="width:100%;aspect-ratio:3/2;background:linear-gradient(135deg,#EAE5DC,#C8D4C2);border-bottom:.5px solid #e0e0e0;"></div>
+            <div style="padding:8px 10px;text-align:center;"><span style="font-size:7px;color:#999;letter-spacing:.04em;">FUJIFILM GFX100RF · 35mm · f/4.0 · 1/2500s · ISO 400</span></div>
+          </div>
+        </div>
+        <div class="exif-body"><span class="label">Style 09</span><p class="exif-body-title" data-i18n="feat.exifstyle9.title">미니멀 라인</p><p class="exif-body-desc" data-i18n="feat.exifstyle9.desc">얇은 구분선 하나와 작은 텍스트만. 극도의 미니멀리즘으로 사진을 전혀 방해하지 않습니다.</p></div>
+      </div>
+
+      <div class="exif-card sr d2">
+        <div class="exif-vis" style="background:#f5f3ee;padding:1.25rem;">
+          <div style="background:#fff;width:88%;margin:0 auto;">
+            <div style="width:100%;aspect-ratio:3/2;background:linear-gradient(135deg,#c8d4c2,#8c9a84);border-bottom:.5px solid rgba(0,0,0,.08);"></div>
+            <div style="padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+              <div style="background:#f8f8f6;border-radius:4px;padding:4px 6px;display:flex;align-items:center;gap:4px;"><div style="width:10px;height:10px;background:#e8e8e8;border-radius:2px;flex-shrink:0;"></div><div><div style="font-size:7px;font-weight:600;color:#1a1a1a;">f/4.0</div><div style="font-size:5.5px;color:#aaa;">Aperture</div></div></div>
+              <div style="background:#f8f8f6;border-radius:4px;padding:4px 6px;display:flex;align-items:center;gap:4px;"><div style="width:10px;height:10px;background:#e8e8e8;border-radius:2px;flex-shrink:0;"></div><div><div style="font-size:7px;font-weight:600;color:#1a1a1a;">ISO 400</div><div style="font-size:5.5px;color:#aaa;">ISO</div></div></div>
+              <div style="background:#f8f8f6;border-radius:4px;padding:4px 6px;display:flex;align-items:center;gap:4px;"><div style="width:10px;height:10px;background:#e8e8e8;border-radius:2px;flex-shrink:0;"></div><div><div style="font-size:7px;font-weight:600;color:#1a1a1a;">35mm</div><div style="font-size:5.5px;color:#aaa;">Focal</div></div></div>
+              <div style="background:#f8f8f6;border-radius:4px;padding:4px 6px;display:flex;align-items:center;gap:4px;"><div style="width:10px;height:10px;background:#e8e8e8;border-radius:2px;flex-shrink:0;"></div><div><div style="font-size:7px;font-weight:600;color:#1a1a1a;">1/2500s</div><div style="font-size:5.5px;color:#aaa;">Shutter</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="exif-body"><span class="label">Style 10</span><p class="exif-body-title" data-i18n="feat.exifstyle10.title">카드 그리드</p><p class="exif-body-desc" data-i18n="feat.exifstyle10.desc">조리개·ISO·초점거리·셔터를 4개 미니 카드로 정렬. 정보를 한눈에 읽기 좋은 그리드.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ── PROCESS ── -->
+<section class="process-sec">
+  <div class="wrap">
+    <div class="sec-head sr">
+      <span class="label">How It Works</span>
+      <h2 class="sec-h2"><em data-i18n="feat.process.h2em">3분</em><span data-i18n="feat.process.h2b">이면 충분해요</span></h2>
+      <p class="sec-p" data-i18n="feat.process.p">클릭 몇 번으로 완성되는 간단한 4단계</p>
+    </div>
+    <div class="process-row">
+      <div class="process-step sr d1">
+        <div class="step-num">1</div>
+        <h3 class="step-title" data-i18n="feat.step1.title">사진 업로드</h3>
+        <p class="step-desc" data-i18n="feat.step1.desc">클릭, 드래그 앤 드롭, Ctrl+V 붙여넣기로 사진을 불러옵니다. 최대 10장 동시 처리.</p>
+      </div>
+      <div class="process-step sr d2">
+        <div class="step-num">2</div>
+        <h3 class="step-title" data-i18n="feat.step2.title">모드 선택</h3>
+        <p class="step-desc" data-i18n="feat.step2.desc">프레임 / 분할 / 변환 / EXIF / AI 업스케일러 중 원하는 모드를 선택합니다.</p>
+      </div>
+      <div class="process-step sr d3">
+        <div class="step-num">3</div>
+        <h3 class="step-title" data-i18n="feat.step3.title">스타일 & 옵션 조정</h3>
+        <p class="step-desc" data-i18n="feat.step3.desc">다크/라이트 모드, EXIF 정보 입력, 프레임 색상 등 원하는 대로 세밀하게 조정합니다.</p>
+      </div>
+      <div class="process-step sr d4">
+        <div class="step-num">4</div>
+        <h3 class="step-title" data-i18n="feat.step4.title">다운로드</h3>
+        <p class="step-desc" data-i18n="feat.step4.desc">JPG / PNG / WebP 중 선택해 고화질로 저장합니다. 여러 장은 ZIP으로 한 번에.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ── FAQ ── -->
+<section class="faq-sec">
+  <div class="wrap">
+    <div class="sec-head sr">
+      <span class="label">FAQ</span>
+      <h2 class="sec-h2"><em data-i18n="feat.faq.h2em">자주</em> <span data-i18n="feat.faq.h2b">묻는 질문</span></h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item sr d1">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="feat.faq.q1">정말 무료인가요?</span><span class="faq-q-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span></button>
+        <div class="faq-a" role="region"><div class="faq-a-inner" data-i18n="feat.faq.a1">네, 완전 무료이며 회원가입도 필요 없습니다. 광고도 없고, 숨겨진 유료 기능도 없습니다.</div></div>
+      </div>
+
+      <div class="faq-item sr d2">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="feat.faq.q2">사진이 서버에 업로드되나요?</span><span class="faq-q-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span></button>
+        <div class="faq-a" role="region"><div class="faq-a-inner" data-i18n="feat.faq.a2">아닙니다. 모든 처리는 브라우저에서 이루어지며 사진이 서버로 전송되지 않습니다. AI 업스케일러도 마찬가지입니다 — AI 모델이 브라우저에 다운로드되어 로컬에서 실행됩니다.</div></div>
+      </div>
+
+      <div class="faq-item sr d3">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="feat.faq.q3">AI 업스케일러는 어떻게 작동하나요?</span><span class="faq-q-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span></button>
+        <div class="faq-a" role="region"><div class="faq-a-inner" data-i18n="feat.faq.a3">Real-ESRGAN 딥러닝 모델을 사용해 사진을 4배 해상도로 업스케일합니다. 처음 사용 시 AI 모델 파일(약 64MB)이 브라우저에 다운로드됩니다. 이후에는 로컬 캐시에서 즉시 실행됩니다. 사진은 서버로 전송되지 않습니다.</div></div>
+      </div>
+
+      <div class="faq-item sr d4">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="feat.faq.q4">어떤 캔버스 비율을 지원하나요?</span><span class="faq-q-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span></button>
+        <div class="faq-a" role="region"><div class="faq-a-inner" data-i18n="feat.faq.a4">1:1, 4:5, 3:4 (인스타 피드), 9:16 (릴스·스토리), 4:3, 3:2, 2:3 총 7가지 비율을 지원합니다.</div></div>
+      </div>
+
+      <div class="faq-item sr">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="feat.faq.q5">화질이 떨어지나요?</span><span class="faq-q-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span></button>
+        <div class="faq-a" role="region"><div class="faq-a-inner" data-i18n="feat.faq.a5">EXIF 프레임 디자이너는 JPEG 95% 품질로 저장됩니다. 프레임·분할·변환 도구에서는 PNG·WebP도 지원하며 품질을 직접 조절해 파일 크기를 최적화할 수 있습니다.</div></div>
+      </div>
+
+      <div class="faq-item sr">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="feat.faq.q6">EXIF 정보란 무엇인가요?</span><span class="faq-q-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span></button>
+        <div class="faq-a" role="region"><div class="faq-a-inner" data-i18n="feat.faq.a6">카메라가 촬영 시 자동으로 기록하는 메타데이터입니다. 카메라 모델, 렌즈, 초점거리, 조리개, 셔터속도, ISO 등의 정보가 담겨 있습니다.</div></div>
+      </div>
+
+      <div class="faq-item sr">
+        <button class="faq-q" aria-expanded="false"><span data-i18n="feat.faq.q7">누가 만들었나요?</span><span class="faq-q-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span></button>
+        <div class="faq-a" role="region"><div class="faq-a-inner" data-i18n-html="feat.faq.a7">아마추어 취미 사진작가 노대영이 직접 만들었습니다. 자세한 내용은 <a href="/devnote.html">개발 노트</a>를 참고하세요. <a href="https://www.instagram.com/dyno/" target="_blank" rel="noopener noreferrer">인스타그램</a>과 <a href="https://324.ing" target="_blank" rel="noopener noreferrer">홈페이지</a>에서 그의 사진을 감상하세요.</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-sec">
+  <div class="wrap">
+    <div class="cta-inner sr">
+      <span class="label">Get Started</span>
+      <h2 class="cta-h2"><span data-i18n="feat.cta.h2a">지금 바로</span><br><em data-i18n="feat.cta.h2em">시작해보세요</em></h2>
+      <p class="cta-p"><span data-i18n="feat.cta.p1">무료로 시작하기. 회원가입 불필요.</span><br><span data-i18n="feat.cta.p2">지금 바로 사진에 프레임을 추가해보세요.</span></p>
+      <a href="/" class="btn-cta">
+        <span data-i18n="feat.cta.btn">무료로 시작하기</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+      </a>
+      <div class="cta-chips">
+        <span class="cta-chip" data-i18n="feat.cta.chip1">완전 무료</span>
+        <span class="cta-chip" data-i18n="feat.cta.chip2">회원가입 불필요</span>
+        <span class="cta-chip" data-i18n="feat.cta.chip3">서버 업로드 없음</span>
+        <span class="cta-chip" data-i18n="feat.cta.chip4">AI 업스케일러</span>
+        <span class="cta-chip" data-i18n="feat.cta.chip5">고화질 JPEG</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <a href="/" class="foot-logo">f.324.ing</a>
+      <ul class="foot-links">
+        <li><a href="/" data-i18n="feat.footer.open">앱 열기</a></li>
+        <li><a href="/blog/" data-i18n="feat.footer.blog">블로그</a></li>
+        <li><a href="/about.html" data-i18n="feat.footer.about">소개</a></li>
+        <li><a href="/devnote.html" data-i18n="feat.footer.devnote">개발 노트</a></li>
+        <li><a href="https://www.instagram.com/dyno/" data-i18n="feat.footer.instagram">인스타그램</a></li>
+      </ul>
+      <p class="foot-copy">© 2026 324.ing · Built by DY</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Scroll reveal ──
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.sr').forEach(el => io.observe(el));
+
+  // ── FAQ accordion ──
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+<script src="/i18n.js" defer></script>
+<script src="/site.js" defer></script>
+
+</body>
+</html>

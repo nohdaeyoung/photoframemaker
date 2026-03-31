@@ -2,15 +2,42 @@
   "buildCommand": "npm run build",
   "outputDirectory": "www",
   "routes": [
-    { "src": "/", "dest": "/tools.html" },
-    { "src": "/exif", "dest": "/exif.html" },
-    { "src": "/featured", "dest": "/featured.html" },
-    { "src": "/blog(.*)", "dest": "https://photoframemaker.dynoworld.workers.dev/blog$1" },
-    { "src": "/api/(.*)", "dest": "https://photoframemaker.dynoworld.workers.dev/api/$1" },
-    { "src": "/admin/(.*)", "dest": "https://photoframemaker.dynoworld.workers.dev/admin/$1" },
-    { "src": "/uploads/(.*)", "dest": "https://photoframemaker.dynoworld.workers.dev/uploads/$1" },
-    { "src": "/feed.xml", "dest": "https://photoframemaker.dynoworld.workers.dev/feed.xml" },
-    { "src": "/sitemap.xml", "dest": "https://photoframemaker.dynoworld.workers.dev/sitemap.xml" },
+    {
+      "src": "/",
+      "dest": "/tools.html"
+    },
+    {
+      "src": "/exif",
+      "dest": "/exif.html"
+    },
+    {
+      "src": "/featured",
+      "dest": "/featured.html"
+    },
+    {
+      "src": "/blog(.*)",
+      "dest": "https://photoframemaker.dynoworld.workers.dev/blog$1"
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "https://photoframemaker.dynoworld.workers.dev/api/$1"
+    },
+    {
+      "src": "/admin/(.*)",
+      "dest": "https://photoframemaker.dynoworld.workers.dev/admin/$1"
+    },
+    {
+      "src": "/uploads/(.*)",
+      "dest": "https://photoframemaker.dynoworld.workers.dev/uploads/$1"
+    },
+    {
+      "src": "/feed.xml",
+      "dest": "https://photoframemaker.dynoworld.workers.dev/feed.xml"
+    },
+    {
+      "src": "/sitemap.xml",
+      "dest": "https://photoframemaker.dynoworld.workers.dev/sitemap.xml"
+    },
     {
       "src": "/(.+\\.(css|js|woff2?|ttf|ico|png|jpg|webp|svg|avif|wasm|onnx))$",
       "headers": {
@@ -18,7 +45,23 @@
       },
       "continue": true
     },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
-  ]
+    {
+      "src": "/(ko|en|es|pt|fr|de|ja|zh|ar|id)/?$",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/(ko|en|es|pt|fr|de|ja|zh|ar|id)/(.+)",
+      "dest": "/$2"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
 }

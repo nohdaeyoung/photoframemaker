@@ -313,7 +313,7 @@ app.post('/api/admin/upload', authMiddleware, async (c) => {
     const file = formData.get('file');
     if (!file) return c.json({ error: 'No file' }, 400);
 
-    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/x-icon', 'image/vnd.microsoft.icon', 'image/svg+xml'];
+    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/x-icon', 'image/vnd.microsoft.icon'];
     if (!allowed.includes(file.type)) return c.json({ error: 'Invalid file type' }, 400);
     if (file.size > 5 * 1024 * 1024) return c.json({ error: 'File too large (max 5MB)' }, 400);
 
@@ -393,6 +393,7 @@ function renderLayout(title, description, content, settings, extra = {}) {
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon_180x180.png">
     <link rel="alternate" type="application/rss+xml" title="RSS" href="/feed.xml">
     <link rel="stylesheet" href="/style.css">
+    <script src="/i18n.js" defer></script>
     <style>
         .blog-page { min-height: 100dvh; display: flex; flex-direction: column; }
         .blog-container { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem; flex: 1; width: 100%; }
@@ -449,6 +450,18 @@ function renderLayout(title, description, content, settings, extra = {}) {
             <li><a href="/about.html" class="top-nav-link">About</a></li>
         </ul>
         <div class="top-nav-actions">
+            <select id="lang-switcher" class="lang-switcher" aria-label="Language" onchange="window.setLang&&window.setLang(this.value)">
+                <option value="ko">한국어</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="pt">Português</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="ja">日本語</option>
+                <option value="zh">中文</option>
+                <option value="ar">العربية</option>
+                <option value="id">Indonesia</option>
+            </select>
             <button class="top-nav-hamburger" id="nav-hamburger" type="button" aria-label="메뉴 열기" aria-expanded="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
@@ -476,6 +489,10 @@ function renderLayout(title, description, content, settings, extra = {}) {
             h.addEventListener('click',function(){var o=m.classList.toggle('open');h.setAttribute('aria-expanded',o);});
             document.addEventListener('click',function(e){if(!h.contains(e.target)&&!m.contains(e.target)){m.classList.remove('open');h.setAttribute('aria-expanded','false');}});
         }
+        document.addEventListener('DOMContentLoaded',function(){
+            var s=document.getElementById('lang-switcher');
+            if(s&&window.getCurrentLang)s.value=window.getCurrentLang();
+        });
     })();
     </script>
 </body>
@@ -698,6 +715,24 @@ ${urls}
 </urlset>`;
 
     return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+});
+
+// --- Language URL routing ---
+
+const I18N_LANGS = ['ko', 'en', 'es', 'pt', 'fr', 'de', 'ja', 'zh', 'ar', 'id'];
+
+app.get('/:lang', (c) => {
+    const lang = c.req.param('lang');
+    if (!I18N_LANGS.includes(lang)) return c.env.ASSETS.fetch(c.req.raw);
+    return c.redirect('/' + lang + '/');
+});
+
+app.get('/:lang/', async (c) => {
+    const lang = c.req.param('lang');
+    if (!I18N_LANGS.includes(lang)) return c.env.ASSETS.fetch(c.req.raw);
+    const url = new URL(c.req.url);
+    url.pathname = '/';
+    return c.env.ASSETS.fetch(new Request(url.toString()));
 });
 
 // --- Fallback: serve static assets ---

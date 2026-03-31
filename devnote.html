@@ -128,6 +128,59 @@
                 <p>Claude Code를 활용한 개발 과정 기록 — 사진작가 DY가 직접 만드는 사진 프레임 도구</p>
             </div>
 
+            <h2 class="devnote-date-header">2026-03-28</h2>
+
+            <h3 class="devnote-section-title">10개 언어 다국어 지원 (i18n)</h3>
+            <ul>
+                <li><code>i18n.js</code> IIFE 구현 — URL 경로 → localStorage(<code>pfm-lang</code>) → <code>navigator.language</code> → 기본값(ko) 순으로 언어 감지</li>
+                <li>지원 언어 10개: 한국어, 영어, 스페인어, 포르투갈어, 프랑스어, 독일어, 일본어, 중국어, 아랍어(RTL), 인도네시아어</li>
+                <li><code>data-i18n</code> 어트리뷰트 패턴: <code>applyI18n()</code>가 DOM 탐색 후 텍스트 치환 — 자식 요소가 있는 경우 <code>&lt;span data-i18n&gt;</code> 래퍼 방식으로 처리</li>
+                <li><code>index.html</code>, <code>about.html</code>, <code>tools.html</code>, <code>featured.html</code> 전 페이지 번역 키 적용</li>
+                <li>아랍어 RTL: <code>document.documentElement.dir = 'rtl'</code> 자동 처리</li>
+            </ul>
+
+            <h3 class="devnote-section-title">URL 라우팅 & 배포 설정</h3>
+            <ul>
+                <li>Cloudflare Worker: <code>/:lang/</code> 경로 감지 후 해당 언어 쿠키 없이 정적 파일 서빙 — <code>new Request(url.toString())</code>로 전달 (body 재사용 시 빈 응답 버그 수정)</li>
+                <li><code>vercel.json</code>: <code>/(ko|en|...)/$</code> → <code>/index.html</code>, <code>/(ko|en|...)/(.+)</code> → <code>/$2</code> 라우팅 추가 — <code>handle: filesystem</code> 이전에 배치하여 <code>/ja/tools.html</code> 등 정상 서빙</li>
+                <li><code>site.js</code> 공통 내비게이션에 언어 전환 <code>&lt;select&gt;</code> 컴포넌트 추가 (한 곳 수정으로 전 정적 페이지 적용)</li>
+                <li>블로그 SSR 템플릿(<code>worker.js</code>)에도 언어 전환기 및 <code>i18n.js</code> 로드 추가</li>
+            </ul>
+
+            <h3 class="devnote-section-title">에셋 경로 & 빌드</h3>
+            <ul>
+                <li><code>index.html</code>의 에셋 경로를 상대 경로 → 절대 경로로 수정 (<code>style.css</code> → <code>/style.css</code> 등) — 언어 접두어 URL(<code>/en/</code>)에서 404 방지</li>
+                <li>캐시버스팅 스크립트도 동일하게 절대 경로 통일</li>
+                <li>빌드 결과: <code>i18n.js</code> 260.7KB → 208.5KB (-20%), 총 번역 키 약 250개 (10개 언어 × 25 공통 + 페이지별 번역)</li>
+            </ul>
+
+            <hr class="devnote-divider">
+            <h2 class="devnote-date-header">2026-03-20</h2>
+
+            <h3 class="devnote-section-title">Featured 랜딩 페이지 전면 재설계</h3>
+            <ul>
+                <li>기존 React 19 + Vite SPA(<code>featured/</code> 서브디렉터리)를 루트 레벨 정적 HTML(<code>featured.html</code>)로 전환</li>
+                <li>Botanical × 324.ing 디자인 시스템 적용 — CSS 변수(<code>--sage</code>, <code>--terra</code>, <code>--clay</code>), 종이 그레인 텍스처 오버레이</li>
+                <li>신규 섹션 구성: Hero(EXIF 수치 목업) → Stats 바 → 5개 툴 카드 → Frame Colors → Preview Modes → 10개 EXIF 스타일 갤러리 → Process 4단계 → FAQ 아코디언 → CTA</li>
+                <li>AI 업스케일러 카드 추가 (Beta 배지, Real-ESRGAN 4× 설명) — 퍼플 그라디언트는 디자인 리뷰 후 제거</li>
+                <li>IntersectionObserver 기반 스크롤 리빌 애니메이션 (<code>fade-up</code>, <code>scale</code>, stagger 효과)</li>
+                <li>반응형 브레이크포인트 3단계 (1024px, 900px, 600px) + 모바일 최적화</li>
+            </ul>
+
+            <h3 class="devnote-section-title">빌드 & 라우팅 개선</h3>
+            <ul>
+                <li><code>build.js</code>: <code>featured/</code> 서브디렉터리 방식 제거, <code>htmlFiles</code> 배열에 <code>featured.html</code> 추가</li>
+                <li><code>vercel.json</code>: <code>/featured</code> → <code>/featured.html</code> 라우팅 단순화, canonical·OG URL 수정</li>
+                <li>빌드 결과: CSS -31%, JS -45%</li>
+            </ul>
+
+            <h3 class="devnote-section-title">QA 감사</h3>
+            <ul>
+                <li>15개 테스트케이스 전체 통과 — 8개 페이지 렌더링, 모바일 햄버거 메뉴, FAQ 아코디언, CTA 링크 정확성</li>
+                <li>발견 이슈: <code>cl.324.ing/books</code> iframe HTTP 이미지 mixed content 경고, tools.html SEO 중복 콘텐츠 잠재 문제</li>
+            </ul>
+
+            <hr class="devnote-divider">
             <h2 class="devnote-date-header">2026-03-17</h2>
 
             <h3 class="devnote-section-title">빌드 시스템 전환 (build.js)</h3>

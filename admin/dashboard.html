@@ -7,6 +7,7 @@
     <title>Dashboard — Admin</title>
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/admin/admin.css">
+    <script>function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}</script>
 </head>
 <body>
     <div class="admin-layout">
@@ -58,8 +59,8 @@
             } else {
                 tbody.innerHTML = stats.recentPosts.map(p => `
                     <tr>
-                        <td><a href="/admin/editor.html?id=${p.id}" style="color:var(--text);text-decoration:none;">${p.title || '(제목 없음)'}</a></td>
-                        <td><span class="status-badge ${p.status}">${p.status === 'published' ? '발행' : '임시저장'}</span></td>
+                        <td><a href="/admin/editor.html?id=${p.id}" style="color:var(--text);text-decoration:none;">${escapeHtml(p.title || '(제목 없음)')}</a></td>
+                        <td><span class="status-badge ${escapeHtml(p.status)}">${p.status === 'published' ? '발행' : '임시저장'}</span></td>
                         <td>${p.view_count}</td>
                         <td>${p.updated_at ? p.updated_at.slice(0, 10) : ''}</td>
                     </tr>`).join('');

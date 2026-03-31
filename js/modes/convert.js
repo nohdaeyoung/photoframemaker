@@ -17,6 +17,13 @@ export class ConvertApp extends AppBase {
     // renderMode() — 변환 모드 캔버스 렌더링 (원본 이미지 미리보기)
     // ---------------------------------------------------------------
 
+    getCanvasDimensions() {
+        const cur = this.currentImage;
+        if (!cur) return super.getCanvasDimensions();
+        const img = cur.image;
+        return { width: img.naturalWidth, height: img.naturalHeight };
+    }
+
     renderMode() {
         const cur = this.currentImage;
         if (!cur) {

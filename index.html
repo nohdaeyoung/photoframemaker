@@ -59,7 +59,7 @@
     (function(){var t=localStorage.getItem('pfm-theme');if(t)document.documentElement.setAttribute('data-theme',t)})();
     </script>
     <style>.no-fouc{opacity:0}.no-fouc.ready{opacity:1;transition:opacity .1s}</style>
-    <link rel="stylesheet" id="app-css" href="style.css">
+    <link rel="stylesheet" id="app-css" href="/style.css">
 
     <!-- Structured Data: WebApplication -->
     <script type="application/ld+json">
@@ -223,21 +223,33 @@
 
         <header class="header" style="position:relative">
             <h1>Photo Frame Maker by <a href="https://www.instagram.com/dyno/" target="_blank" rel="noopener noreferrer">DY</a></h1>
-            <p class="subtitle">사진에 프레임을 추가하고 고화질로 저장하세요</p>
+            <p class="subtitle" data-i18n="subtitle">사진에 프레임을 추가하고 고화질로 저장하세요</p>
             <div class="app-mode-toggle" id="app-mode-toggle" style="display:none">
-                <button class="app-mode-btn active" data-mode="frame">프레임</button>
-                <button class="app-mode-btn" data-mode="split">분할</button>
-                <button class="app-mode-btn" data-mode="convert">변환</button>
-                <button class="app-mode-btn" data-mode="exif">EXIF 프레임</button>
+                <button class="app-mode-btn active" data-mode="frame" data-i18n="mode.frame">프레임</button>
+                <button class="app-mode-btn" data-mode="split" data-i18n="mode.split">분할</button>
+                <button class="app-mode-btn" data-mode="convert" data-i18n="mode.convert">변환</button>
+                <button class="app-mode-btn" data-mode="exif" data-i18n="mode.exif">EXIF 프레임</button>
             </div>
+            <select id="lang-switcher" class="lang-switcher" onchange="window.setLang&&window.setLang(this.value)" aria-label="Language">
+                <option value="ko">한국어</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="pt">Português</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="ja">日本語</option>
+                <option value="zh">中文</option>
+                <option value="ar">العربية</option>
+                <option value="id">Indonesia</option>
+            </select>
         </header>
 
         <main class="main">
             <div class="preview-area">
                 <div class="preview-mode-toggle" id="preview-mode-toggle">
-                    <button class="preview-mode-btn active" data-mode="default">기본</button>
-                    <button class="preview-mode-btn" data-mode="feed">피드</button>
-                    <button class="preview-mode-btn" data-mode="profile">프로필</button>
+                    <button class="preview-mode-btn active" data-mode="default" data-i18n="preview.default">기본</button>
+                    <button class="preview-mode-btn" data-mode="feed" data-i18n="preview.feed">피드</button>
+                    <button class="preview-mode-btn" data-mode="profile" data-i18n="preview.profile">프로필</button>
                 </div>
                 <div class="preview-container" id="preview-container">
                     <canvas id="preview-canvas" role="img" aria-label="사진 프레임 미리보기"></canvas>
@@ -257,9 +269,9 @@
                             <circle cx="8.5" cy="8.5" r="1.5"/>
                             <polyline points="21 15 16 10 5 21"/>
                         </svg>
-                        <p class="prompt-desktop">클릭하거나 파일을 드래그하세요</p>
-                        <p class="prompt-mobile">터치하여 사진을 추가하세요</p>
-                        <span class="prompt-desktop">또는 Ctrl+V로 붙여넣기</span>
+                        <p class="prompt-desktop" data-i18n="upload.click">클릭하거나 파일을 드래그하세요</p>
+                        <p class="prompt-mobile" data-i18n="preview.promptMobile">터치하여 사진을 추가하세요</p>
+                        <span class="prompt-desktop" data-i18n="upload.paste">또는 Ctrl+V로 붙여넣기</span>
                     </div>
                 </div>
                 <!-- Instagram Feed Mockup -->
@@ -274,7 +286,7 @@
                             <img class="feed-image" id="feed-image" alt="">
                             <div class="feed-upload-prompt" id="feed-upload-prompt">
                                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                                <p>클릭하여 사진을 추가하세요</p>
+                                <p data-i18n="feed.prompt">클릭하여 사진을 추가하세요</p>
                             </div>
                             <button class="feed-nav-arrow feed-nav-prev" id="feed-nav-prev" type="button" aria-label="이전 사진">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -297,8 +309,8 @@
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
                         </div>
                         <div class="feed-info">
-                            <div class="feed-likes">좋아요 <strong>128</strong>개</div>
-                            <div class="feed-caption"><strong>username</strong> 오늘의 사진</div>
+                            <div class="feed-likes" data-i18n-likes="feed.likes">좋아요 <strong>128</strong>개</div>
+                            <div class="feed-caption"><strong>username</strong> <span data-i18n="feed.caption">오늘의 사진</span></div>
                         </div>
                     </div>
                 </div>
@@ -309,9 +321,9 @@
                         <div class="profile-header">
                             <div class="profile-avatar"></div>
                             <div class="profile-stats">
-                                <div class="profile-stat"><strong>24</strong><span>게시물</span></div>
-                                <div class="profile-stat"><strong>1,234</strong><span>팔로워</span></div>
-                                <div class="profile-stat"><strong>567</strong><span>팔로잉</span></div>
+                                <div class="profile-stat"><strong>24</strong><span data-i18n="profile.posts">게시물</span></div>
+                                <div class="profile-stat"><strong>1,234</strong><span data-i18n="profile.followers">팔로워</span></div>
+                                <div class="profile-stat"><strong>567</strong><span data-i18n="profile.following">팔로잉</span></div>
                             </div>
                         </div>
                         <div class="profile-bio">
@@ -361,7 +373,7 @@
                             <polyline points="3 6 5 6 21 6"/>
                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
                         </svg>
-                        사진 삭제
+                        <span data-i18n="photo.delete">사진 삭제</span>
                     </button>
                 </div>
             </div>
@@ -369,7 +381,7 @@
             <aside class="sidebar" id="sidebar">
                 <div class="sheet-handle" id="sheet-handle"><div class="sheet-handle-bar"></div></div>
                 <section class="control-section upload-section">
-                    <h2>사진 업로드</h2>
+                    <h2 data-i18n="section.upload">사진 업로드</h2>
                     <div class="upload-zone" id="upload-zone">
                         <input type="file" id="file-input" accept="image/*" multiple aria-label="사진 업로드" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1;">
                         <div class="upload-content" id="upload-content">
@@ -378,14 +390,14 @@
                                 <circle cx="8.5" cy="8.5" r="1.5"/>
                                 <polyline points="21 15 16 10 5 21"/>
                             </svg>
-                            <p>클릭하거나 파일을 드래그하세요</p>
-                            <span class="upload-hint">또는 Ctrl+V로 붙여넣기</span>
+                            <p data-i18n="upload.click">클릭하거나 파일을 드래그하세요</p>
+                            <span class="upload-hint" data-i18n="upload.paste">또는 Ctrl+V로 붙여넣기</span>
                         </div>
                     </div>
                 </section>
 
                 <section class="control-section canvas-size-section">
-                    <h2>캔버스 크기 <span class="label-hint">(긴 쪽 기준)</span></h2>
+                    <h2><span data-i18n="section.canvasSize">캔버스 크기</span> <span class="label-hint" data-i18n="canvas.hint">(긴 쪽 기준)</span></h2>
                     <div class="input-with-suffix">
                         <input type="number" id="canvas-size" inputmode="numeric" value="1000" min="100" max="10000" step="100" aria-label="캔버스 크기 (px)">
                         <span class="suffix">px</span>
@@ -393,7 +405,7 @@
                 </section>
 
                 <section class="control-section" id="exif-style-section" style="display:none">
-                    <h2>EXIF 스타일</h2>
+                    <h2 data-i18n="section.exifStyle">EXIF 스타일</h2>
                     <div class="exif-style-selector" id="exif-style-buttons">
                         <button class="exif-style-btn active" data-style="filmstrip"><span class="style-icon">▬</span><span class="style-label">Film Strip</span></button>
                         <button class="exif-style-btn" data-style="minimal"><span class="style-icon">◢</span><span class="style-label">Minimal</span></button>
@@ -414,27 +426,27 @@
                         <button class="exif-style-btn" data-style="minimalbar"><span class="style-icon">—</span><span class="style-label">Minimal Bar</span></button>
                         <button class="exif-style-btn" data-style="cardgrid"><span class="style-icon">⊞</span><span class="style-label">Card Grid</span></button>
                     </div>
-                    <h3 class="section-subtitle">표시 항목</h3>
+                    <h3 class="section-subtitle" data-i18n="exif.display">표시 항목</h3>
                     <div class="exif-field-toggles" id="exif-field-toggles">
-                        <label class="exif-field-toggle"><input type="checkbox" data-field="camera"> 카메라</label>
-                        <label class="exif-field-toggle"><input type="checkbox" data-field="lens"> 렌즈</label>
-                        <label class="exif-field-toggle"><input type="checkbox" data-field="focalLength" checked> 초점거리</label>
-                        <label class="exif-field-toggle"><input type="checkbox" data-field="aperture" checked> 조리개</label>
-                        <label class="exif-field-toggle"><input type="checkbox" data-field="shutter" checked> 셔터속도</label>
-                        <label class="exif-field-toggle"><input type="checkbox" data-field="iso" checked> ISO</label>
-                        <label class="exif-field-toggle"><input type="checkbox" data-field="date"> 촬영일</label>
+                        <label class="exif-field-toggle"><input type="checkbox" data-field="camera"> <span data-i18n="exif.camera">카메라</span></label>
+                        <label class="exif-field-toggle"><input type="checkbox" data-field="lens"> <span data-i18n="exif.lens">렌즈</span></label>
+                        <label class="exif-field-toggle"><input type="checkbox" data-field="focalLength" checked> <span data-i18n="exif.focal">초점거리</span></label>
+                        <label class="exif-field-toggle"><input type="checkbox" data-field="aperture" checked> <span data-i18n="exif.aperture">조리개</span></label>
+                        <label class="exif-field-toggle"><input type="checkbox" data-field="shutter" checked> <span data-i18n="exif.shutter">셔터속도</span></label>
+                        <label class="exif-field-toggle"><input type="checkbox" data-field="iso" checked> <span data-i18n="exif.iso">ISO</span></label>
+                        <label class="exif-field-toggle"><input type="checkbox" data-field="date"> <span data-i18n="exif.date">촬영일</span></label>
                     </div>
-                    <h3 class="section-subtitle">텍스트 설정</h3>
+                    <h3 class="section-subtitle" data-i18n="exif.textSettings">텍스트 설정</h3>
                     <div class="exif-text-controls">
-                        <div class="control-row"><span class="control-label">글자 크기</span><div class="exif-size-buttons" id="exif-font-size-buttons"><button class="size-btn" data-size="small">S</button><button class="size-btn active" data-size="medium">M</button><button class="size-btn" data-size="large">L</button></div></div>
-                        <div class="control-row"><span class="control-label">글자 색상</span><div class="exif-color-buttons" id="exif-text-color-buttons"><button class="color-opt active" data-color="white">밝게</button><button class="color-opt" data-color="black">어둡게</button><button class="color-opt" data-color="auto">자동</button></div></div>
-                        <div class="control-row"><span class="control-label">배경 색상</span><div class="exif-bar-color-buttons" id="exif-bar-color-buttons"><button class="color-opt active" data-color="black">검정</button><button class="color-opt" data-color="white">흰색</button><button class="color-opt" data-color="auto">자동</button><button class="color-opt" data-color="transparent">없음</button></div></div>
-                        <div class="control-row"><span class="control-label">구분자</span><div class="exif-separator-buttons" id="exif-separator-buttons"><button class="sep-btn active" data-sep="│">│</button><button class="sep-btn" data-sep="·">·</button><button class="sep-btn" data-sep="-">-</button><button class="sep-btn" data-sep=" ">공백</button></div></div>
+                        <div class="control-row"><span class="control-label" data-i18n="exif.fontSize">글자 크기</span><div class="exif-size-buttons" id="exif-font-size-buttons"><button class="size-btn" data-size="small">S</button><button class="size-btn active" data-size="medium">M</button><button class="size-btn" data-size="large">L</button></div></div>
+                        <div class="control-row"><span class="control-label" data-i18n="exif.textColor">글자 색상</span><div class="exif-color-buttons" id="exif-text-color-buttons"><button class="color-opt active" data-color="white" data-i18n="color.light">밝게</button><button class="color-opt" data-color="black" data-i18n="color.dark">어둡게</button><button class="color-opt" data-color="auto" data-i18n="color.auto">자동</button></div></div>
+                        <div class="control-row"><span class="control-label" data-i18n="exif.bgColor">배경 색상</span><div class="exif-bar-color-buttons" id="exif-bar-color-buttons"><button class="color-opt active" data-color="black" data-i18n="color.black">검정</button><button class="color-opt" data-color="white" data-i18n="color.white">흰색</button><button class="color-opt" data-color="auto" data-i18n="color.auto">자동</button><button class="color-opt" data-color="transparent" data-i18n="color.none">없음</button></div></div>
+                        <div class="control-row"><span class="control-label" data-i18n="exif.separator">구분자</span><div class="exif-separator-buttons" id="exif-separator-buttons"><button class="sep-btn active" data-sep="│">│</button><button class="sep-btn" data-sep="·">·</button><button class="sep-btn" data-sep="-">-</button><button class="sep-btn" data-sep=" " data-i18n="color.space">공백</button></div></div>
                     </div>
                 </section>
 
                 <section class="control-section" id="ratio-section">
-                    <h2>캔버스 비율</h2>
+                    <h2 data-i18n="section.canvasRatio">캔버스 비율</h2>
                     <div class="ratio-buttons" id="ratio-buttons">
                         <button class="ratio-btn active" data-ratio="1:1">
                             <span class="ratio-icon" style="aspect-ratio:1/1"></span>
@@ -446,11 +458,11 @@
                         </button>
                         <button class="ratio-btn" data-ratio="3:4">
                             <span class="ratio-icon" style="aspect-ratio:3/4"></span>
-                            <span>3:4<small class="ratio-label">인스타 게시물</small></span>
+                            <span>3:4<small class="ratio-label" data-i18n="ratio.insta">인스타 게시물</small></span>
                         </button>
                         <button class="ratio-btn" data-ratio="9:16">
                             <span class="ratio-icon" style="aspect-ratio:9/16"></span>
-                            <span>9:16<small class="ratio-label">스토리/릴스</small></span>
+                            <span>9:16<small class="ratio-label" data-i18n="ratio.story">스토리/릴스</small></span>
                         </button>
                         <button class="ratio-btn" data-ratio="4:3">
                             <span class="ratio-icon" style="aspect-ratio:4/3"></span>
@@ -468,20 +480,20 @@
                 </section>
 
                 <section class="control-section split-section" id="split-section" style="display:none">
-                    <h2>분할 방향</h2>
+                    <h2 data-i18n="section.splitDir">분할 방향</h2>
                     <div class="split-buttons" id="split-direction-buttons">
-                        <button class="split-btn active" data-direction="horizontal">가로</button>
-                        <button class="split-btn" data-direction="vertical">세로</button>
+                        <button class="split-btn active" data-direction="horizontal" data-i18n="split.h">가로</button>
+                        <button class="split-btn" data-direction="vertical" data-i18n="split.v">세로</button>
                     </div>
-                    <h2 style="margin-top:0.75rem">분할 수</h2>
+                    <h2 style="margin-top:0.75rem" data-i18n="section.splitCount">분할 수</h2>
                     <div class="split-buttons" id="split-buttons">
-                        <button class="split-btn active" data-split="2">2분할</button>
-                        <button class="split-btn" data-split="3">3분할</button>
+                        <button class="split-btn active" data-split="2" data-i18n="split.2">2분할</button>
+                        <button class="split-btn" data-split="3" data-i18n="split.3">3분할</button>
                     </div>
                 </section>
 
                 <section class="control-section" id="frame-ratio-section">
-                    <h2>프레임 비율</h2>
+                    <h2 data-i18n="section.frameRatio">프레임 비율</h2>
                     <div class="frame-ratio-control">
                         <input type="range" id="frame-ratio-slider" min="0" max="25" step="0.5" value="5" aria-label="프레임 비율">
                         <div class="frame-ratio-inputs">
@@ -498,10 +510,10 @@
                 </section>
 
                 <section class="control-section" id="frame-color-section">
-                    <h2>프레임 종류</h2>
+                    <h2 data-i18n="section.frameType">프레임 종류</h2>
                     <div id="color-presets">
                         <div class="frame-type-group">
-                            <div class="frame-type-label">화이트톤</div>
+                            <div class="frame-type-label" data-i18n="frame.white">화이트톤</div>
                             <div class="frame-type-row">
                                 <button class="color-swatch active" data-color="#FFFFFF" title="흰색" aria-label="흰색 프레임">
                                     <span style="background:#FFFFFF"></span>
@@ -523,7 +535,7 @@
                             </div>
                         </div>
                         <div class="frame-type-group">
-                            <div class="frame-type-label">다크톤</div>
+                            <div class="frame-type-label" data-i18n="frame.dark">다크톤</div>
                             <div class="frame-type-row">
                                 <button class="color-swatch" data-color="#B0B0B0" title="회색" aria-label="회색 프레임">
                                     <span style="background:#B0B0B0"></span>
@@ -543,7 +555,7 @@
                             </div>
                         </div>
                         <div class="frame-type-group">
-                            <div class="frame-type-label">스타일</div>
+                            <div class="frame-type-label" data-i18n="frame.style">스타일</div>
                             <div class="frame-type-row">
                                 <button class="color-swatch color-swatch-style color-swatch-auto" data-color="auto" title="자동 색상" aria-label="자동 색상 프레임">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -585,25 +597,25 @@
                         </div>
                     </div>
                     <div class="style-controls" id="blur-controls" style="display:none">
-                        <label class="style-controls-label">블러 강도 <span id="blur-value">50</span></label>
+                        <label class="style-controls-label"><span data-i18n="blur.intensity">블러 강도</span> <span id="blur-value">50</span></label>
                         <input type="range" id="blur-slider" min="0" max="100" step="1" value="50" aria-label="블러 강도">
                     </div>
                     <div class="style-controls" id="pixelate-controls" style="display:none">
-                        <label class="style-controls-label">픽셀 크기 <span id="pixelate-value">50</span></label>
+                        <label class="style-controls-label"><span data-i18n="pixelate.size">픽셀 크기</span> <span id="pixelate-value">50</span></label>
                         <input type="range" id="pixelate-slider" min="0" max="100" step="1" value="50" aria-label="픽셀 크기">
                     </div>
                 </section>
 
                 <section class="control-section favorites-section" id="favorites-section">
-                    <h2>즐겨찾기
-                        <button class="favorite-save-btn" id="favorite-save-btn" title="현재 설정 저장">+</button>
+                    <h2><span data-i18n="section.favorites">즐겨찾기</span>
+                        <button class="favorite-save-btn" id="favorite-save-btn" data-i18n-title="favorites.saveTitle" title="현재 설정 저장">+</button>
                     </h2>
                     <div class="favorites-list" id="favorites-list"></div>
-                    <div class="favorites-empty" id="favorites-empty">저장된 즐겨찾기가 없습니다</div>
+                    <div class="favorites-empty" id="favorites-empty" data-i18n="favorites.empty">저장된 즐겨찾기가 없습니다</div>
                 </section>
 
                 <section class="control-section convert-section" id="convert-section" style="display:none">
-                    <h2>출력 포맷</h2>
+                    <h2 data-i18n="section.format">출력 포맷</h2>
                     <div class="format-buttons" id="format-buttons">
                         <button class="format-btn active" data-format="jpeg">JPG</button>
                         <button class="format-btn" data-format="png">PNG</button>
@@ -611,7 +623,7 @@
                     </div>
                     <div class="quality-control" id="quality-control">
                         <div class="quality-header">
-                            <span>품질</span>
+                            <span data-i18n="quality.label">품질</span>
                             <span class="quality-value" id="quality-value">92%</span>
                         </div>
                         <input type="range" id="quality-slider" min="1" max="100" value="92">
@@ -619,18 +631,18 @@
                 </section>
 
                 <section class="control-section info-section">
-                    <h2>정보</h2>
+                    <h2 data-i18n="section.info">정보</h2>
                     <div class="info-grid">
-                        <span class="info-label">캔버스</span>
+                        <span class="info-label" data-i18n="info.canvas">캔버스</span>
                         <span class="info-value" id="info-canvas">1000 × 1000 px</span>
-                        <span class="info-label">프레임 두께</span>
+                        <span class="info-label" data-i18n="info.frameThickness">프레임 두께</span>
                         <span class="info-value" id="info-frame">50 px</span>
-                        <span class="info-label">사진 영역</span>
+                        <span class="info-label" data-i18n="info.photoArea">사진 영역</span>
                         <span class="info-value" id="info-photo">900 × 900 px</span>
-                        <span class="info-label" id="info-original-label" style="display:none">원본 이미지</span>
+                        <span class="info-label" id="info-original-label" style="display:none" data-i18n="info.original">원본 이미지</span>
                         <span class="info-value" id="info-original" style="display:none"></span>
                     </div>
-                    <div class="warning" id="upscale-warning" style="display:none">
+                    <div class="warning" id="upscale-warning" style="display:none" data-i18n="info.warning">
                         원본 이미지가 작아 화질이 저하될 수 있습니다.
                     </div>
                     <div class="exif-section" id="exif-section" style="display:none">
@@ -646,7 +658,7 @@
                         <polyline points="7 10 12 15 17 10"/>
                         <line x1="12" y1="15" x2="12" y2="3"/>
                     </svg>
-                    <span class="btn-label">PNG 다운로드 (무손실)</span>
+                    <span class="btn-label" data-i18n="download.png">PNG 다운로드 (무손실)</span>
                 </button>
             </aside>
 
@@ -654,7 +666,7 @@
             <div class="mobile-tab-panels" id="mobile-tab-panels">
                 <div class="tab-panel" id="tab-panel-ratio" data-tab="ratio">
                     <div class="tab-panel-content">
-                        <div class="tab-panel-header" id="mobile-ratio-header">캔버스 비율</div>
+                        <div class="tab-panel-header" id="mobile-ratio-header" data-i18n="panel.ratio">캔버스 비율</div>
                         <div class="ratio-buttons mobile-ratio-buttons" id="mobile-ratio-buttons">
                             <button class="ratio-btn active" data-ratio="1:1">
                                 <span class="ratio-icon" style="aspect-ratio:1/1"></span>
@@ -666,11 +678,11 @@
                             </button>
                             <button class="ratio-btn" data-ratio="3:4">
                                 <span class="ratio-icon" style="aspect-ratio:3/4"></span>
-                                <span>3:4<small class="ratio-label">인스타 게시물</small></span>
+                                <span>3:4<small class="ratio-label" data-i18n="ratio.insta">인스타 게시물</small></span>
                             </button>
                             <button class="ratio-btn" data-ratio="9:16">
                                 <span class="ratio-icon" style="aspect-ratio:9/16"></span>
-                                <span>9:16<small class="ratio-label">스토리/릴스</small></span>
+                                <span>9:16<small class="ratio-label" data-i18n="ratio.story">스토리/릴스</small></span>
                             </button>
                             <button class="ratio-btn" data-ratio="4:3">
                                 <span class="ratio-icon" style="aspect-ratio:4/3"></span>
@@ -686,19 +698,19 @@
                             </button>
                         </div>
                         <div class="mobile-split-section" id="mobile-split-section" style="display:none">
-                            <div class="tab-panel-sub-label" style="margin-bottom:0.5rem">분할 방향</div>
+                            <div class="tab-panel-sub-label" style="margin-bottom:0.5rem" data-i18n="section.splitDir">분할 방향</div>
                             <div class="split-buttons" id="mobile-split-direction-buttons">
-                                <button class="split-btn active" data-direction="horizontal">가로</button>
-                                <button class="split-btn" data-direction="vertical">세로</button>
+                                <button class="split-btn active" data-direction="horizontal" data-i18n="split.h">가로</button>
+                                <button class="split-btn" data-direction="vertical" data-i18n="split.v">세로</button>
                             </div>
-                            <div class="tab-panel-sub-label" style="margin-bottom:0.5rem;margin-top:0.75rem">분할 수</div>
+                            <div class="tab-panel-sub-label" style="margin-bottom:0.5rem;margin-top:0.75rem" data-i18n="section.splitCount">분할 수</div>
                             <div class="split-buttons" id="mobile-split-buttons">
-                                <button class="split-btn active" data-split="2">2분할</button>
-                                <button class="split-btn" data-split="3">3분할</button>
+                                <button class="split-btn active" data-split="2" data-i18n="split.2">2분할</button>
+                                <button class="split-btn" data-split="3" data-i18n="split.3">3분할</button>
                             </div>
                         </div>
                         <div class="tab-panel-sub">
-                            <span class="tab-panel-sub-label">캔버스 크기 <span class="label-hint">(긴 쪽)</span></span>
+                            <span class="tab-panel-sub-label"><span data-i18n="section.canvasSize">캔버스 크기</span> <span class="label-hint" data-i18n="canvas.hintShort">(긴 쪽)</span></span>
                             <div class="input-with-suffix input-small">
                                 <input type="number" id="mobile-canvas-size" inputmode="numeric" value="1000" min="100" max="10000" step="100" aria-label="캔버스 크기 (px)">
                                 <span class="suffix">px</span>
@@ -708,7 +720,7 @@
                 </div>
                 <div class="tab-panel" id="tab-panel-frame" data-tab="frame">
                     <div class="tab-panel-content">
-                        <div class="tab-panel-header">프레임 두께</div>
+                        <div class="tab-panel-header" data-i18n="panel.frame">프레임 두께</div>
                         <div class="frame-ratio-control">
                             <input type="range" id="mobile-frame-ratio-slider" min="0" max="25" step="0.5" value="5" aria-label="프레임 비율">
                             <div class="frame-ratio-inputs">
@@ -724,8 +736,8 @@
                         </div>
                         <div class="mobile-favorites-section" id="mobile-favorites-section">
                             <div class="mobile-favorites-header">
-                                <span>즐겨찾기</span>
-                                <button class="favorite-save-btn" id="mobile-favorite-save-btn" title="현재 설정 저장">+</button>
+                                <span data-i18n="section.favorites">즐겨찾기</span>
+                                <button class="favorite-save-btn" id="mobile-favorite-save-btn" data-i18n-title="favorites.saveTitle" title="현재 설정 저장">+</button>
                             </div>
                             <div class="favorites-list" id="mobile-favorites-list"></div>
                         </div>
@@ -733,10 +745,10 @@
                 </div>
                 <div class="tab-panel" id="tab-panel-color" data-tab="color">
                     <div class="tab-panel-content">
-                        <div class="tab-panel-header">프레임 종류</div>
+                        <div class="tab-panel-header" data-i18n="panel.type">프레임 종류</div>
                         <div id="mobile-color-presets">
                             <div class="frame-type-group">
-                                <div class="frame-type-label">화이트톤</div>
+                                <div class="frame-type-label" data-i18n="frame.white">화이트톤</div>
                                 <div class="frame-type-row">
                                     <button class="color-swatch active" data-color="#FFFFFF" title="흰색" aria-label="흰색 프레임">
                                         <span style="background:#FFFFFF"></span>
@@ -758,7 +770,7 @@
                                 </div>
                             </div>
                             <div class="frame-type-group">
-                                <div class="frame-type-label">다크톤</div>
+                                <div class="frame-type-label" data-i18n="frame.dark">다크톤</div>
                                 <div class="frame-type-row">
                                     <button class="color-swatch" data-color="#B0B0B0" title="회색" aria-label="회색 프레임">
                                         <span style="background:#B0B0B0"></span>
@@ -778,7 +790,7 @@
                                 </div>
                             </div>
                             <div class="frame-type-group">
-                                <div class="frame-type-label">스타일</div>
+                                <div class="frame-type-label" data-i18n="frame.style">스타일</div>
                                 <div class="frame-type-row">
                                     <button class="color-swatch color-swatch-style color-swatch-auto" data-color="auto" title="자동 색상" aria-label="자동 색상 프레임">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -820,29 +832,29 @@
                             </div>
                         </div>
                         <div class="style-controls" id="mobile-blur-controls" style="display:none">
-                            <label class="style-controls-label">블러 강도 <span id="mobile-blur-value">50</span></label>
+                            <label class="style-controls-label"><span data-i18n="blur.intensity">블러 강도</span> <span id="mobile-blur-value">50</span></label>
                             <input type="range" id="mobile-blur-slider" min="0" max="100" step="1" value="50" aria-label="블러 강도">
                         </div>
                         <div class="style-controls" id="mobile-pixelate-controls" style="display:none">
-                            <label class="style-controls-label">픽셀 크기 <span id="mobile-pixelate-value">50</span></label>
+                            <label class="style-controls-label"><span data-i18n="pixelate.size">픽셀 크기</span> <span id="mobile-pixelate-value">50</span></label>
                             <input type="range" id="mobile-pixelate-slider" min="0" max="100" step="1" value="50" aria-label="픽셀 크기">
                         </div>
                     </div>
                 </div>
                 <div class="tab-panel" id="tab-panel-info" data-tab="info">
                     <div class="tab-panel-content">
-                        <div class="tab-panel-header">정보</div>
+                        <div class="tab-panel-header" data-i18n="panel.info">정보</div>
                         <div class="info-grid">
-                            <span class="info-label">캔버스</span>
+                            <span class="info-label" data-i18n="info.canvas">캔버스</span>
                             <span class="info-value" id="mobile-info-canvas">1000 × 1000 px</span>
-                            <span class="info-label">프레임 두께</span>
+                            <span class="info-label" data-i18n="info.frameThickness">프레임 두께</span>
                             <span class="info-value" id="mobile-info-frame">50 px</span>
-                            <span class="info-label">사진 영역</span>
+                            <span class="info-label" data-i18n="info.photoArea">사진 영역</span>
                             <span class="info-value" id="mobile-info-photo">900 × 900 px</span>
-                            <span class="info-label" id="mobile-info-original-label" style="display:none">원본 이미지</span>
+                            <span class="info-label" id="mobile-info-original-label" style="display:none" data-i18n="info.original">원본 이미지</span>
                             <span class="info-value" id="mobile-info-original" style="display:none"></span>
                         </div>
-                        <div class="warning" id="mobile-upscale-warning" style="display:none">
+                        <div class="warning" id="mobile-upscale-warning" style="display:none" data-i18n="info.warning">
                             원본 이미지가 작아 화질이 저하될 수 있습니다.
                         </div>
                         <div class="exif-section" id="mobile-exif-section" style="display:none">
@@ -854,7 +866,7 @@
                 </div>
                 <div class="tab-panel" id="tab-panel-photo" data-tab="photo">
                     <div class="tab-panel-content">
-                        <div class="tab-panel-header">사진</div>
+                        <div class="tab-panel-header" data-i18n="panel.photo">사진</div>
                         <div class="mobile-photo-info" id="mobile-photo-info" style="display:none">
                             <div class="mobile-photo-thumb-row">
                                 <img class="mobile-photo-thumb" id="mobile-photo-thumb" alt="">
@@ -872,21 +884,21 @@
                                     <circle cx="8.5" cy="8.5" r="1.5"/>
                                     <polyline points="21 15 16 10 5 21"/>
                                 </svg>
-                                <span id="mobile-photo-upload-label">사진 추가</span>
+                                <span id="mobile-photo-upload-label" data-i18n="photo.add">사진 추가</span>
                             </button>
                             <button class="mobile-photo-btn mobile-photo-btn-danger" id="mobile-photo-delete-btn" type="button" style="display:none">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="3 6 5 6 21 6"/>
                                     <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
                                 </svg>
-                                사진 삭제
+                                <span data-i18n="photo.delete">사진 삭제</span>
                             </button>
                         </div>
                     </div>
                 </div>
                 <div class="tab-panel" id="tab-panel-convert" data-tab="convert">
                     <div class="tab-panel-content">
-                        <div class="tab-panel-header">출력 포맷</div>
+                        <div class="tab-panel-header" data-i18n="panel.convert">출력 포맷</div>
                         <div class="format-buttons" id="mobile-format-buttons">
                             <button class="format-btn active" data-format="jpeg">JPG</button>
                             <button class="format-btn" data-format="png">PNG</button>
@@ -894,7 +906,7 @@
                         </div>
                         <div class="quality-control" id="mobile-quality-control">
                             <div class="quality-header">
-                                <span>품질</span>
+                                <span data-i18n="quality.label">품질</span>
                                 <span class="quality-value" id="mobile-quality-value">92%</span>
                             </div>
                             <input type="range" id="mobile-quality-slider" min="1" max="100" value="92">
@@ -903,7 +915,7 @@
                 </div>
                 <div class="tab-panel" id="tab-panel-exif" data-tab="exif">
                     <div class="tab-panel-content">
-                        <div class="tab-panel-header">EXIF 스타일</div>
+                        <div class="tab-panel-header" data-i18n="panel.exif">EXIF 스타일</div>
                         <div class="exif-style-selector" id="mobile-exif-style-buttons">
                             <button class="exif-style-btn active" data-style="filmstrip"><span class="style-icon">▬</span><span class="style-label">Film Strip</span></button>
                             <button class="exif-style-btn" data-style="minimal"><span class="style-icon">◢</span><span class="style-label">Minimal</span></button>
@@ -924,22 +936,22 @@
                             <button class="exif-style-btn" data-style="minimalbar"><span class="style-icon">—</span><span class="style-label">Minimal Bar</span></button>
                             <button class="exif-style-btn" data-style="cardgrid"><span class="style-icon">⊞</span><span class="style-label">Card Grid</span></button>
                         </div>
-                        <div class="tab-panel-sub-label" style="margin-top:0.75rem">표시 항목</div>
+                        <div class="tab-panel-sub-label" style="margin-top:0.75rem" data-i18n="exif.display">표시 항목</div>
                         <div class="exif-field-toggles" id="mobile-exif-field-toggles">
-                            <label class="exif-field-toggle"><input type="checkbox" data-field="camera"> 카메라</label>
-                            <label class="exif-field-toggle"><input type="checkbox" data-field="lens"> 렌즈</label>
-                            <label class="exif-field-toggle"><input type="checkbox" data-field="focalLength" checked> 초점거리</label>
-                            <label class="exif-field-toggle"><input type="checkbox" data-field="aperture" checked> 조리개</label>
-                            <label class="exif-field-toggle"><input type="checkbox" data-field="shutter" checked> 셔터속도</label>
-                            <label class="exif-field-toggle"><input type="checkbox" data-field="iso" checked> ISO</label>
-                            <label class="exif-field-toggle"><input type="checkbox" data-field="date"> 촬영일</label>
+                            <label class="exif-field-toggle"><input type="checkbox" data-field="camera"> <span data-i18n="exif.camera">카메라</span></label>
+                            <label class="exif-field-toggle"><input type="checkbox" data-field="lens"> <span data-i18n="exif.lens">렌즈</span></label>
+                            <label class="exif-field-toggle"><input type="checkbox" data-field="focalLength" checked> <span data-i18n="exif.focal">초점거리</span></label>
+                            <label class="exif-field-toggle"><input type="checkbox" data-field="aperture" checked> <span data-i18n="exif.aperture">조리개</span></label>
+                            <label class="exif-field-toggle"><input type="checkbox" data-field="shutter" checked> <span data-i18n="exif.shutter">셔터속도</span></label>
+                            <label class="exif-field-toggle"><input type="checkbox" data-field="iso" checked> <span data-i18n="exif.iso">ISO</span></label>
+                            <label class="exif-field-toggle"><input type="checkbox" data-field="date"> <span data-i18n="exif.date">촬영일</span></label>
                         </div>
-                        <div class="tab-panel-sub-label" style="margin-top:0.75rem">텍스트 설정</div>
+                        <div class="tab-panel-sub-label" style="margin-top:0.75rem" data-i18n="exif.textSettings">텍스트 설정</div>
                         <div class="exif-text-controls">
-                            <div class="control-row"><span class="control-label">크기</span><div class="exif-size-buttons" id="mobile-exif-font-size-buttons"><button class="size-btn" data-size="small">S</button><button class="size-btn active" data-size="medium">M</button><button class="size-btn" data-size="large">L</button></div></div>
-                            <div class="control-row"><span class="control-label">글자색</span><div class="exif-color-buttons" id="mobile-exif-text-color-buttons"><button class="color-opt active" data-color="white">밝게</button><button class="color-opt" data-color="black">어둡게</button><button class="color-opt" data-color="auto">자동</button></div></div>
-                            <div class="control-row"><span class="control-label">배경색</span><div class="exif-bar-color-buttons" id="mobile-exif-bar-color-buttons"><button class="color-opt active" data-color="black">검정</button><button class="color-opt" data-color="white">흰색</button><button class="color-opt" data-color="auto">자동</button><button class="color-opt" data-color="transparent">없음</button></div></div>
-                            <div class="control-row"><span class="control-label">구분자</span><div class="exif-separator-buttons" id="mobile-exif-separator-buttons"><button class="sep-btn active" data-sep="│">│</button><button class="sep-btn" data-sep="·">·</button><button class="sep-btn" data-sep="-">-</button><button class="sep-btn" data-sep=" ">공백</button></div></div>
+                            <div class="control-row"><span class="control-label" data-i18n="exif.sizeShort">크기</span><div class="exif-size-buttons" id="mobile-exif-font-size-buttons"><button class="size-btn" data-size="small">S</button><button class="size-btn active" data-size="medium">M</button><button class="size-btn" data-size="large">L</button></div></div>
+                            <div class="control-row"><span class="control-label" data-i18n="exif.textColorShort">글자색</span><div class="exif-color-buttons" id="mobile-exif-text-color-buttons"><button class="color-opt active" data-color="white" data-i18n="color.light">밝게</button><button class="color-opt" data-color="black" data-i18n="color.dark">어둡게</button><button class="color-opt" data-color="auto" data-i18n="color.auto">자동</button></div></div>
+                            <div class="control-row"><span class="control-label" data-i18n="exif.bgColorShort">배경색</span><div class="exif-bar-color-buttons" id="mobile-exif-bar-color-buttons"><button class="color-opt active" data-color="black" data-i18n="color.black">검정</button><button class="color-opt" data-color="white" data-i18n="color.white">흰색</button><button class="color-opt" data-color="auto" data-i18n="color.auto">자동</button><button class="color-opt" data-color="transparent" data-i18n="color.none">없음</button></div></div>
+                            <div class="control-row"><span class="control-label" data-i18n="exif.separator">구분자</span><div class="exif-separator-buttons" id="mobile-exif-separator-buttons"><button class="sep-btn active" data-sep="│">│</button><button class="sep-btn" data-sep="·">·</button><button class="sep-btn" data-sep="-">-</button><button class="sep-btn" data-sep=" " data-i18n="color.space">공백</button></div></div>
                         </div>
                     </div>
                 </div>
@@ -951,34 +963,34 @@
                         <circle cx="8.5" cy="8.5" r="1.5"/>
                         <polyline points="21 15 16 10 5 21"/>
                     </svg>
-                    <span>사진</span>
+                    <span data-i18n="tab.photo">사진</span>
                 </button>
                 <button class="tab-btn" data-tab="ratio">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="3" width="18" height="18" rx="2"/>
                     </svg>
-                    <span>비율</span>
+                    <span data-i18n="tab.ratio">비율</span>
                 </button>
                 <button class="tab-btn" data-tab="frame">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="2" y="2" width="20" height="20" rx="2"/>
                         <rect x="6" y="6" width="12" height="12" rx="1"/>
                     </svg>
-                    <span>프레임</span>
+                    <span data-i18n="tab.frame">프레임</span>
                 </button>
                 <button class="tab-btn" data-tab="color">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/>
                         <circle cx="12" cy="12" r="4"/>
                     </svg>
-                    <span>종류</span>
+                    <span data-i18n="tab.type">종류</span>
                 </button>
                 <button class="tab-btn" data-tab="convert" id="mobile-tab-btn-convert" style="display:none">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
                         <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
                     </svg>
-                    <span>변환</span>
+                    <span data-i18n="tab.convert">변환</span>
                 </button>
                 <button class="tab-btn" data-tab="exif" id="mobile-tab-btn-exif" style="display:none">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -992,7 +1004,7 @@
                         <polyline points="7 10 12 15 17 10"/>
                         <line x1="12" y1="15" x2="12" y2="3"/>
                     </svg>
-                    <span>저장</span>
+                    <span data-i18n="tab.save">저장</span>
                 </button>
                 <button class="tab-btn" data-tab="info">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1000,7 +1012,7 @@
                         <line x1="12" y1="16" x2="12" y2="12"/>
                         <line x1="12" y1="8" x2="12.01" y2="8"/>
                     </svg>
-                    <span>정보</span>
+                    <span data-i18n="tab.info">정보</span>
                 </button>
             </nav>
         </main>
@@ -1010,16 +1022,29 @@
     </div>
 
     <script src="/site.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer" async></script>
+    <!-- JSZip loaded on-demand via _ensureJSZip() -->
     <script>
-        // Auto cache-bust: append timestamp to CSS and JS
+        // Auto cache-bust: parallel download, sequential execution (i18n before app)
         (function() {
             var v = Date.now();
             var css = document.getElementById('app-css');
-            css.href = 'style.css?v=' + v;
-            var s = document.createElement('script');
-            s.src = 'app.js?v=' + v;
-            document.body.appendChild(s);
+            css.href = '/style.css?v=' + v;
+            // Preload app.js in parallel while i18n.js downloads
+            var preload = document.createElement('link');
+            preload.rel = 'preload';
+            preload.as = 'script';
+            preload.href = '/app.js?v=' + v;
+            document.head.appendChild(preload);
+            var i = document.createElement('script');
+            i.src = '/i18n.js?v=' + v;
+            i.onload = function() {
+                var sel = document.getElementById('lang-switcher');
+                if (sel && window.getCurrentLang) sel.value = window.getCurrentLang();
+                var s = document.createElement('script');
+                s.src = '/app.js?v=' + v;
+                document.body.appendChild(s);
+            };
+            document.body.appendChild(i);
         })();
         // Apply site title from settings
         fetch('/api/settings/public').then(r => r.json()).then(s => {

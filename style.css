@@ -322,6 +322,29 @@ body::after {
     letter-spacing: 0.02em;
 }
 
+/* Language switcher */
+.lang-switcher {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.4rem;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 80px;
+}
+.lang-switcher:hover,
+.lang-switcher:focus {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
 /* App mode toggle (프레임 / 분할) */
 .app-mode-toggle {
     display: flex;
@@ -648,7 +671,8 @@ body::after {
     transition: opacity 0.15s;
 }
 
-.thumbnail-item:hover .thumbnail-remove {
+.thumbnail-item:hover .thumbnail-remove,
+.thumbnail-item.show-active .thumbnail-remove {
     opacity: 1;
 }
 
@@ -1816,9 +1840,30 @@ body::after {
     width: 0%;
 }
 
+.progress-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
 .progress-text {
     font-size: 0.72rem;
     color: var(--text-secondary);
+}
+
+.progress-cancel-btn {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.progress-cancel-btn:hover {
+    color: var(--text-primary);
 }
 
 /* Toast */

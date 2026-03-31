@@ -27,9 +27,9 @@ for (const cssFile of ['style.css', 'nav.css']) {
   }
 }
 
-// 3. JS 미니파이 — app.js, site.js
+// 3. JS 미니파이 — app.js, site.js, i18n.js
 console.log('Minifying JS...');
-for (const jsFile of ['app.js', 'site.js']) {
+for (const jsFile of ['app.js', 'site.js', 'i18n.js']) {
   const src = path.join(__dirname, jsFile);
   const dest = path.join(WWW, jsFile);
   if (fs.existsSync(src)) {
@@ -54,14 +54,35 @@ function minifyJsDir(dir, outDir) {
 }
 minifyJsDir(jsDir, path.join(WWW, 'js'));
 
-// 5. HTML 파일 복사
-console.log('Copying HTML & assets...');
-const htmlFiles = ['index.html', 'frame.html', 'split.html', 'convert.html', 'exif.html', 'tools.html', 'about.html', 'featured.html', 'featured-new.html', 'robots.txt'];
+// 5. HTML 미니파이 (async — 나머지 빌드 후 await)
+console.log('Minifying HTML...');
+const { minify } = require('html-minifier-terser');
+const htmlMinOpts = {
+  collapseWhitespace: true,
+  removeComments: true,
+  minifyCSS: true,
+  minifyJS: true,
+  removeRedundantAttributes: true,
+  removeEmptyAttributes: true,
+};
+const htmlFiles = ['index.html', 'frame.html', 'split.html', 'convert.html', 'exif.html', 'tools.html', 'about.html', 'featured.html', 'featured-new.html'];
+const htmlPromises = [];
 for (const f of htmlFiles) {
   const src = path.join(__dirname, f);
-  if (fs.existsSync(src)) fs.copyFileSync(src, path.join(WWW, f));
+  if (fs.existsSync(src)) {
+    const html = fs.readFileSync(src, 'utf8');
+    htmlPromises.push(minify(html, htmlMinOpts).then(min => { fs.writeFileSync(path.join(WWW, f), min); return f; }));
+  }
 }
 for (const f of ['devnote.html', 'prompt.html']) {
+  const src = path.join(__dirname, f);
+  if (fs.existsSync(src)) {
+    const html = fs.readFileSync(src, 'utf8');
+    htmlPromises.push(minify(html, htmlMinOpts).then(min => { fs.writeFileSync(path.join(WWW, f), min); return f; }));
+  }
+}
+// Non-HTML files: copy as-is
+for (const f of ['robots.txt']) {
   const src = path.join(__dirname, f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(WWW, f));
 }
@@ -98,14 +119,26 @@ for (const d of cpDirs) {
   }
 }
 
-// 9. 결과 출력
-console.log('\nBuild complete:');
-for (const f of ['style.css', 'nav.css', 'app.js', 'site.js']) {
-  const srcPath = path.join(__dirname, f);
-  const destPath = path.join(WWW, f);
-  if (!fs.existsSync(srcPath) || !fs.existsSync(destPath)) continue;
-  const srcSize = fs.statSync(srcPath).size;
-  const destSize = fs.statSync(destPath).size;
-  const pct = srcSize > 0 ? Math.round((1 - destSize / srcSize) * 100) : 0;
-  console.log(`  ${f}: ${(srcSize / 1024).toFixed(1)}KB -> ${(destSize / 1024).toFixed(1)}KB (-${pct}%)`);
-}
+// 9. HTML 미니파이 완료 대기 + 결과 출력
+Promise.all(htmlPromises).then(minified => {
+  console.log(`\nHTML minified: ${minified.length} files`);
+  for (const f of minified) {
+    const srcSize = fs.statSync(path.join(__dirname, f)).size;
+    const destSize = fs.statSync(path.join(WWW, f)).size;
+    const pct = srcSize > 0 ? Math.round((1 - destSize / srcSize) * 100) : 0;
+    console.log(`  ${f}: ${(srcSize / 1024).toFixed(1)}KB -> ${(destSize / 1024).toFixed(1)}KB (-${pct}%)`);
+  }
+  console.log('\nBuild complete:');
+  for (const f of ['style.css', 'nav.css', 'app.js', 'site.js', 'i18n.js']) {
+    const srcPath = path.join(__dirname, f);
+    const destPath = path.join(WWW, f);
+    if (!fs.existsSync(srcPath) || !fs.existsSync(destPath)) continue;
+    const srcSize = fs.statSync(srcPath).size;
+    const destSize = fs.statSync(destPath).size;
+    const pct = srcSize > 0 ? Math.round((1 - destSize / srcSize) * 100) : 0;
+    console.log(`  ${f}: ${(srcSize / 1024).toFixed(1)}KB -> ${(destSize / 1024).toFixed(1)}KB (-${pct}%)`);
+  }
+}).catch(err => {
+  console.error('HTML minification failed:', err.message);
+  process.exit(1);
+});

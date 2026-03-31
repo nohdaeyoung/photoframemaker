@@ -39,12 +39,29 @@
                     '<a class="top-nav-logo" href="/"><span class="top-nav-logo-text">Photo Frame Maker</span></a>' +
                     '<ul class="top-nav-links">' + desktopLinks + '</ul>' +
                     '<div class="top-nav-actions">' +
+                        '<select id="lang-switcher" class="lang-switcher" aria-label="Language">' +
+                            '<option value="ko">한국어</option>' +
+                            '<option value="en">English</option>' +
+                            '<option value="es">Español</option>' +
+                            '<option value="pt">Português</option>' +
+                            '<option value="fr">Français</option>' +
+                            '<option value="de">Deutsch</option>' +
+                            '<option value="ja">日本語</option>' +
+                            '<option value="zh">中文</option>' +
+                            '<option value="ar">العربية</option>' +
+                            '<option value="id">Indonesia</option>' +
+                        '</select>' +
                         '<button class="top-nav-hamburger" id="nav-hamburger" type="button" aria-label="메뉴 열기" aria-expanded="false">' +
                             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
                         '</button>' +
                     '</div>' +
                     '<div class="top-nav-mobile-menu" id="nav-mobile-menu">' + mobileLinks + '</div>' +
                 '</nav>';
+            var langSel = document.getElementById('lang-switcher');
+            if (langSel) {
+                if (window.getCurrentLang) langSel.value = window.getCurrentLang();
+                langSel.addEventListener('change', function () { if (window.setLang) window.setLang(this.value); });
+            }
         }
     }
 

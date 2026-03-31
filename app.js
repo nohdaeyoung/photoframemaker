@@ -52,6 +52,7 @@ class PhotoFrameMaker {
         this.pixelateIntensity = 50; // 0–100
         this.isDragging = false;
         this.isDownloading = false;
+        this._zipCancelled = false;
         this.dragStart = { x: 0, y: 0 };
         this.dragStartOffset = { x: 0, y: 0 };
 
@@ -199,6 +200,8 @@ class PhotoFrameMaker {
         // Thumbnail strip
         this.thumbnailStrip = document.getElementById('thumbnail-strip');
         this.thumbnailList = document.getElementById('thumbnail-list');
+        this.thumbnailList.setAttribute('role', 'listbox');
+        this.thumbnailList.setAttribute('aria-label', '이미지 목록');
         this.thumbnailAddBtn = document.getElementById('thumbnail-add-btn');
         this.thumbnailCounter = document.getElementById('thumbnail-counter');
         this.thumbnailStripParent = this.thumbnailStrip.parentElement;
@@ -631,6 +634,8 @@ class PhotoFrameMaker {
             const removeBtn = e.target.closest('.thumbnail-remove');
             if (removeBtn) {
                 e.stopPropagation();
+                const isMobile = window.innerWidth <= 900;
+                if (isMobile && !confirm(window.t ? window.t('confirm.deletePhoto') : '이 사진을 삭제할까요?')) return;
                 this.removeImageAt(parseInt(removeBtn.dataset.index));
                 return;
             }
@@ -649,6 +654,42 @@ class PhotoFrameMaker {
                 }
             }
         });
+
+        // Keyboard navigation for thumbnail strip
+        this.thumbnailList.addEventListener('keydown', (e) => {
+            const items = [...this.thumbnailList.querySelectorAll('.thumbnail-item')];
+            if (items.length === 0) return;
+
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                const delta = e.key === 'ArrowLeft' ? -1 : 1;
+                const newIndex = Math.max(0, Math.min(this.images.length - 1, this.currentIndex + delta));
+                if (newIndex !== this.currentIndex) {
+                    this.selectImage(newIndex);
+                    items[newIndex]?.focus();
+                }
+            } else if (e.key === 'Delete' || e.key === 'Backspace') {
+                e.preventDefault();
+                this.removeImageAt(this.currentIndex);
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const focused = document.activeElement;
+                if (focused?.classList.contains('thumbnail-item')) {
+                    const idx = parseInt(focused.dataset.index);
+                    if (!isNaN(idx)) this.selectImage(idx);
+                }
+            }
+        });
+
+        // Mobile: touchstart to reveal × delete button
+        this.thumbnailList.addEventListener('touchstart', (e) => {
+            const item = e.target.closest('.thumbnail-item');
+            if (!item || e.target.closest('.thumbnail-remove')) return;
+            this.thumbnailList.querySelectorAll('.thumbnail-item.show-active').forEach(t => t.classList.remove('show-active'));
+            item.classList.add('show-active');
+            clearTimeout(this._showActiveTimer);
+            this._showActiveTimer = setTimeout(() => item.classList.remove('show-active'), 3000);
+        }, { passive: true });
 
         this.thumbnailAddBtn.addEventListener('click', () => {
             this.fileInput.click();
@@ -2777,12 +2818,12 @@ class PhotoFrameMaker {
 
         const available = 10 - this.images.length;
         if (available <= 0) {
-            this.showToast('최대 10장까지 가능합니다.');
+            this.showToast(window.t ? window.t('toast.maxImages') : '최대 10장까지 가능합니다.');
             return;
         }
 
         if (imageFiles.length > available) {
-            this.showToast(`최대 10장까지 가능합니다. ${available}장만 추가됩니다.`);
+            this.showToast(window.t ? window.t('toast.maxImagesPartial', {n: available}) : `최대 10장까지 가능합니다. ${available}장만 추가됩니다.`);
         }
 
         const filesToLoad = imageFiles.slice(0, available);
@@ -2831,6 +2872,7 @@ class PhotoFrameMaker {
             img.onerror = () => {
                 URL.revokeObjectURL(imageUrl);
                 this.images[slotIndex] = null;
+                this.showToast(window.t ? window.t('toast.loadFailed', {name: file.name}) : `"${file.name}" 이미지를 불러올 수 없습니다.`);
                 loadedCount++;
 
                 // Update UI only when all images are loaded
@@ -3144,16 +3186,17 @@ class PhotoFrameMaker {
     }
 
     updateDownloadLabel() {
+        const t = window.t || function(k) { return k; };
         let label;
         if (this.appMode === 'exif') {
-            label = 'EXIF 프레임 다운로드';
+            label = t('download.exif');
         } else if (this.appMode === 'convert') {
             const fmt = this.outputFormat.toUpperCase().replace('JPEG', 'JPG');
             label = this.outputFormat === 'png'
-                ? `${fmt} 다운로드 (무손실)`
-                : `${fmt} 다운로드 (${this.outputQuality}%)`;
+                ? t('download.fmt', {fmt})
+                : t('download.fmtLossy', {fmt, q: this.outputQuality});
         } else {
-            label = 'PNG 다운로드 (무손실)';
+            label = t('download.png');
         }
         const btnLabel = this.downloadBtn.querySelector('.btn-label');
         if (btnLabel) btnLabel.textContent = label;
@@ -3388,7 +3431,7 @@ class PhotoFrameMaker {
         this.thumbnailList.innerHTML = this.images.map((item, i) => {
             if (!item) return '';
             return `
-            <div class="thumbnail-item ${i === this.currentIndex ? 'active' : ''}" data-index="${i}">
+            <div class="thumbnail-item ${i === this.currentIndex ? 'active' : ''}" data-index="${i}" tabindex="0" role="option" aria-selected="${i === this.currentIndex}">
                 <img src="${item.imageUrl}" alt="${escapeHtml(item.fileName)}">
                 <button class="thumbnail-remove" data-index="${i}" type="button" aria-label="사진 ${i + 1} 삭제">&times;</button>
             </div>`;
@@ -3516,9 +3559,9 @@ class PhotoFrameMaker {
             <div class="upload-info">
                 <div class="upload-filename">${escapeHtml(cur.fileName)}${countLabel}</div>
                 <div class="upload-filesize">${cur.image.naturalWidth} × ${cur.image.naturalHeight} px · ${sizeStr}</div>
-                <div class="upload-hint" style="display:block; margin-top:2px;">클릭하여 추가</div>
+                <div class="upload-hint" style="display:block; margin-top:2px;">${window.t ? window.t('upload.clickAdd') : '클릭하여 추가'}</div>
             </div>
-            <span id="upload-remove-btn" title="사진 삭제" style="flex-shrink:0; width:28px; height:28px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(0,0,0,0.1); color:#6b7280; font-size:18px; cursor:pointer; line-height:1;">&times;</span>
+            <span id="upload-remove-btn" title="${window.t ? window.t('photo.delete') : '사진 삭제'}" style="flex-shrink:0; width:28px; height:28px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(0,0,0,0.1); color:#6b7280; font-size:18px; cursor:pointer; line-height:1;">&times;</span>
         `;
 
         document.getElementById('upload-remove-btn').addEventListener('click', (e) => {
@@ -3530,27 +3573,28 @@ class PhotoFrameMaker {
     // --- Download button label ---
 
     updateDownloadButton() {
+        const t = window.t || function(k) { return k; };
         let label;
         let mobileText;
 
         if (this.appMode === 'split' && this.hasImage) {
-            label = `ZIP 다운로드 (${this.splitCount}장 분할)`;
-            mobileText = 'ZIP';
+            label = t('download.splitZip', {n: this.splitCount});
+            mobileText = t('download.zip_mobile');
         } else if (this.hasMultipleImages) {
-            label = `ZIP 다운로드 (${this.imageCount}장)`;
-            mobileText = 'ZIP';
+            label = t('download.zip', {n: this.imageCount});
+            mobileText = t('download.zip_mobile');
         } else if (this.appMode === 'exif') {
-            label = 'EXIF 프레임 다운로드';
-            mobileText = '저장';
+            label = t('download.exif');
+            mobileText = t('download.save');
         } else if (this.appMode === 'convert') {
             const fmt = this.outputFormat.toUpperCase().replace('JPEG', 'JPG');
             label = this.outputFormat === 'png'
-                ? `${fmt} 다운로드 (무손실)`
-                : `${fmt} 다운로드 (${this.outputQuality}%)`;
-            mobileText = '저장';
+                ? t('download.fmt', {fmt})
+                : t('download.fmtLossy', {fmt, q: this.outputQuality});
+            mobileText = t('download.save');
         } else {
-            label = 'PNG 다운로드 (무손실)';
-            mobileText = '저장';
+            label = t('download.png');
+            mobileText = t('download.save');
         }
 
         const btnLabel = this.downloadBtn.querySelector('.btn-label');
@@ -3665,7 +3709,8 @@ class PhotoFrameMaker {
             let origText;
             if (this.appMode === 'split') {
                 const strip = this.getSplitStripDimensions(cur.image);
-                origText = `${cur.image.naturalWidth} × ${cur.image.naturalHeight} px (패널 ${this.splitCurrentPanel + 1}/${this.splitCount})`;
+                const _panelLabel = window.t ? window.t('info.panel', {n: this.splitCurrentPanel + 1, total: this.splitCount}) : `패널 ${this.splitCurrentPanel + 1}/${this.splitCount}`;
+                origText = `${cur.image.naturalWidth} × ${cur.image.naturalHeight} px (${_panelLabel})`;
             } else {
                 origText = `${cur.image.naturalWidth} × ${cur.image.naturalHeight} px`;
             }
@@ -3953,11 +3998,11 @@ class PhotoFrameMaker {
                 ? (cur.fileSize / 1024).toFixed(1) + ' KB'
                 : (cur.fileSize / (1024 * 1024)).toFixed(1) + ' MB';
             this.mobilePhotoSize.textContent = `${cur.image.naturalWidth} × ${cur.image.naturalHeight} px · ${sizeStr}`;
-            this.mobilePhotoUploadLabel.textContent = '사진 추가';
+            this.mobilePhotoUploadLabel.textContent = window.t ? window.t('photo.add') : '사진 추가';
             this.mobilePhotoDeleteBtn.style.display = '';
         } else {
             this.mobilePhotoInfo.style.display = 'none';
-            this.mobilePhotoUploadLabel.textContent = '사진 추가';
+            this.mobilePhotoUploadLabel.textContent = window.t ? window.t('photo.add') : '사진 추가';
             this.mobilePhotoDeleteBtn.style.display = 'none';
         }
     }
@@ -4230,7 +4275,7 @@ class PhotoFrameMaker {
         } catch (err) {
             if (err.name !== 'AbortError') {
                 console.error('Download failed:', err);
-                this.showToast('다운로드에 실패했습니다');
+                this.showToast(err.message || (window.t ? window.t('toast.downloadFailed') : '다운로드에 실패했습니다'));
             }
         } finally {
             this.hideProgress();
@@ -4405,19 +4450,12 @@ class PhotoFrameMaker {
             files.push({ name: `${baseName}_split_${i + 1}.png`, blob });
         }
 
-        if (typeof JSZip === 'undefined') {
-            this.hideProgress();
-            this.showToast('ZIP 라이브러리 로딩 중... 잠시 후 다시 시도해주세요.');
-            const script = document.createElement('script');
-            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
-            document.head.appendChild(script);
-            return;
-        }
+        await this._ensureJSZip();
 
         const zip = new JSZip();
         for (const f of files) zip.file(f.name, f.blob);
 
-        this.showProgress(total, total, '압축 중...');
+        this.showProgress(total, total, window.t ? window.t('progress.compressing') : '압축 중...');
 
         const zipBlob = await zip.generateAsync({
             type: 'blob',
@@ -4528,15 +4566,9 @@ class PhotoFrameMaker {
     }
 
     async downloadAsZip() {
-        if (typeof JSZip === 'undefined') {
-            this.showToast('ZIP 라이브러리 로딩 중... 잠시 후 다시 시도해주세요.');
-            // Try loading JSZip dynamically
-            const script = document.createElement('script');
-            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
-            document.head.appendChild(script);
-            return;
-        }
+        await this._ensureJSZip();
 
+        this._zipCancelled = false;
         const zip = new JSZip();
         const total = this.images.length;
         const dims = this.getCanvasDimensions();
@@ -4548,6 +4580,10 @@ class PhotoFrameMaker {
         const nameCount = {};
 
         for (let i = 0; i < total; i++) {
+            if (this._zipCancelled) {
+                this.showToast(window.t ? window.t('toast.cancelled') : '다운로드가 취소되었습니다.');
+                return;
+            }
             const item = this.images[i];
             this.showProgress(i + 1, total);
 
@@ -4566,7 +4602,7 @@ class PhotoFrameMaker {
             zip.file(zipName, blob);
         }
 
-        this.showProgress(total, total, '압축 중...');
+        this.showProgress(total, total, window.t ? window.t('progress.compressing') : '압축 중...');
 
         const zipBlob = await zip.generateAsync({
             type: 'blob',
@@ -4631,7 +4667,7 @@ class PhotoFrameMaker {
                     }
 
                     await Media.savePhoto(saveOpts);
-                    this.showToast(`갤러리에 저장 완료: ${fileName}`);
+                    this.showToast(window.t ? window.t('toast.gallerySaved', {name: fileName}) : `갤러리에 저장 완료: ${fileName}`);
                     return;
                 } catch (e) {
                     console.error('Media save failed:', e);
@@ -4749,9 +4785,15 @@ class PhotoFrameMaker {
                 <div class="progress-bar-track">
                     <div class="progress-bar-fill" id="progress-fill"></div>
                 </div>
-                <span class="progress-text" id="progress-text"></span>
+                <div class="progress-bottom">
+                    <span class="progress-text" id="progress-text"></span>
+                    <button class="progress-cancel-btn" id="progress-cancel" type="button">${window.t ? window.t('progress.cancel') : '취소'}</button>
+                </div>
             `;
             this.downloadBtn.parentElement.appendChild(bar);
+            document.getElementById('progress-cancel').addEventListener('click', () => {
+                this._zipCancelled = true;
+            });
         }
         bar.style.display = '';
         const pct = Math.round((current / total) * 100);
@@ -4763,6 +4805,17 @@ class PhotoFrameMaker {
     hideProgress() {
         const bar = document.getElementById('download-progress');
         if (bar) bar.style.display = 'none';
+    }
+
+    async _ensureJSZip() {
+        if (typeof JSZip !== 'undefined') return;
+        await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+            script.onload = resolve;
+            script.onerror = () => reject(new Error(window.t ? window.t('toast.zipError') : 'ZIP 생성에 필요한 라이브러리를 불러올 수 없습니다. 네트워크 연결을 확인해주세요.'));
+            document.head.appendChild(script);
+        });
     }
 
     // --- Toast ---
@@ -4799,7 +4852,7 @@ class PhotoFrameMaker {
             <div class="save-overlay-body">
                 <img src="${url}" alt="프레임 이미지">
             </div>
-            <p class="save-overlay-hint">이미지를 길게 눌러 사진에 저장하세요</p>
+            <p class="save-overlay-hint">${window.t ? window.t('save.hint') : '이미지를 길게 눌러 사진에 저장하세요'}</p>
         `;
 
         document.body.appendChild(overlay);
@@ -4829,8 +4882,8 @@ class PhotoFrameMaker {
 // Initialize app (handle case where DOMContentLoaded already fired)
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
-        new PhotoFrameMaker();
+        window._pfmApp = new PhotoFrameMaker();
     });
 } else {
-    new PhotoFrameMaker();
+    window._pfmApp = new PhotoFrameMaker();
 }
