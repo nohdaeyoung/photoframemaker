@@ -1942,6 +1942,10 @@ body::after {
     color: var(--text-secondary);
     text-decoration: none;
     transition: color 0.2s;
+    padding: 0.5rem 0.25rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
 }
 
 .footer a:hover {
