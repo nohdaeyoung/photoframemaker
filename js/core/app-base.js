@@ -28,7 +28,7 @@ export class AppBase {
         // --- 공통 캔버스/프레임 설정 ---
         this.canvasRatio     = [1, 1];
         this.canvasSize      = 1000;
-        this.frameRatio      = 5;
+        this.frameRatio      = 1.66;
         this.frameColor      = '#FFFFFF';
         this.blurIntensity   = 50;
         this.pixelateIntensity = 50;
@@ -368,7 +368,7 @@ export class AppBase {
             const maxPx = Math.round(this.canvasSize * 25 / 100);
             px = Math.max(0, Math.min(maxPx, px));
             const pct = this.canvasSize > 0 ? (px / this.canvasSize) * 100 : 0;
-            const rounded = Math.round(pct * 2) / 2;
+            const rounded = Math.round(pct * 100) / 100;
             this.frameRatio = rounded;
             if (this.frameRatioSlider) this.frameRatioSlider.value = rounded;
             if (this.frameRatioInput) this.frameRatioInput.value = rounded;
@@ -1648,7 +1648,7 @@ export class AppBase {
         this.mobileFrameRatioPxInput?.addEventListener('input', () => {
             let px = parseInt(this.mobileFrameRatioPxInput.value, 10); if (isNaN(px)) return;
             const maxPx = Math.round(this.canvasSize * 25 / 100); px = Math.max(0, Math.min(maxPx, px));
-            const rounded = Math.round((this.canvasSize > 0 ? (px / this.canvasSize) * 100 : 0) * 2) / 2;
+            const rounded = Math.round((this.canvasSize > 0 ? (px / this.canvasSize) * 100 : 0) * 100) / 100;
             this.frameRatio = rounded;
             [this.frameRatioSlider, this.frameRatioInput, this.mobileFrameRatioSlider, this.mobileFrameRatioInput].forEach(el => { if (el) el.value = rounded; });
             if (this.frameRatioPxInput) this.frameRatioPxInput.value = px;

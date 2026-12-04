@@ -20,6 +20,12 @@ function ensureJSZip() {
     return _jszipPromise;
 }
 
+/** zip 파일명 앞에 붙일 작업 시각: YYYYMMDDHHmmss_ (로컬 시간) */
+function zipStamp() {
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}_`;
+}
+
 /**
  * 다운로드 진입점 — 모드에 따라 적절한 다운로드 함수로 라우팅.
  */
@@ -172,7 +178,7 @@ export async function downloadConverted(app) {
                 app.showProgress(i + 1, total);
             }
             const zipBlob = await zip.generateAsync({ type: 'blob' });
-            await triggerDownload(zipBlob, 'photos_converted.zip');
+            await triggerDownload(zipBlob, `${zipStamp()}photos_converted.zip`);
         } else {
             for (let i = 0; i < total; i++) {
                 const item = items[i];
@@ -241,7 +247,7 @@ export async function downloadSplit(app) {
         compressionOptions: { level: 1 }
     });
 
-    await triggerDownload(zipBlob, `${baseName}_split_${total}장.zip`);
+    await triggerDownload(zipBlob, `${zipStamp()}${baseName}_split_${total}장.zip`);
     app.hideProgress();
 }
 
@@ -383,7 +389,7 @@ export async function downloadAsZip(app) {
         compressionOptions: { level: 1 }
     });
 
-    await triggerDownload(zipBlob, `photoframe_${total}장_pfm.zip`);
+    await triggerDownload(zipBlob, `${zipStamp()}photoframe_${total}장_pfm.zip`);
     app.hideProgress();
 }
 
